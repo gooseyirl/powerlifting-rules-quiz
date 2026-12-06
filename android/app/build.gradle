@@ -44,6 +44,9 @@ android {
 
     testOptions {
         unitTests.includeAndroidResources = true
+        unitTests.all {
+            testLogging { exceptionFormat = 'full' }
+        }
     }
 
     compileOptions {
@@ -70,7 +73,7 @@ android {
         // them out of the app (only questions.json is needed), along with the old
         // questions_old.json and questions_updated.json drafts in src/main/assets. The first part of
         // the pattern is AAPT's default list.
-        ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~:!app-store:!app_icon_no_transparency_1024.png:!questions_*.json'
+        ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~:!app-store:!app_icon_no_transparency_1024.png:!questions_old.json:!questions_updated.json'
     }
 }
 
