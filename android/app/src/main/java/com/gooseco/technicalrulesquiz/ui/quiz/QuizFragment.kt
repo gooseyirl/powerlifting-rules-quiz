@@ -1,7 +1,5 @@
 package com.gooseco.technicalrulesquiz.ui.quiz
 
-import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -14,7 +12,8 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.MobileAds
+import com.gooseco.technicalrulesquiz.util.EmailIntents
+import com.gooseco.technicalrulesquiz.ads.AdsConsent
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.gooseco.technicalrulesquiz.BuildConfig
 import com.gooseco.technicalrulesquiz.R
@@ -63,7 +62,7 @@ class QuizFragment : Fragment() {
         setupListeners()
 
         if (BuildConfig.SHOW_ADS && !BillingManager.isAdsRemoved(requireContext())) {
-            MobileAds.initialize(requireContext()) {
+            AdsConsent.whenReady(requireContext()) {
                 if (_binding != null) {
                     binding.adView.loadAd(AdRequest.Builder().build())
                 }
@@ -132,15 +131,14 @@ class QuizFragment : Fragment() {
             .setMessage(R.string.report_question_dialog_message)
             .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(R.string.report_question_open_email) { _, _ ->
-                val intent = Intent(Intent.ACTION_SENDTO).apply {
-                    data = Uri.parse("mailto:")
-                    putExtra(Intent.EXTRA_EMAIL, arrayOf(getString(R.string.developer_email)))
-                    putExtra(Intent.EXTRA_SUBJECT, getString(R.string.report_email_subject, question.id))
-                    putExtra(Intent.EXTRA_TEXT, getString(R.string.report_email_body, question.id, question.question))
-                }
-                if (intent.resolveActivity(requireActivity().packageManager) != null) {
-                    startActivity(intent)
-                }
+                EmailIntents.open(
+                    requireContext(),
+                    EmailIntents.compose(
+                        getString(R.string.developer_email),
+                        getString(R.string.report_email_subject, question.id),
+                        getString(R.string.report_email_body, question.id, question.question)
+                    )
+                )
             }
             .show()
     }

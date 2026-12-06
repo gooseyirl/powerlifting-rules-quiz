@@ -1,13 +1,12 @@
 package com.gooseco.technicalrulesquiz.ui.review
 
-import android.content.Intent
-import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.gooseco.technicalrulesquiz.util.EmailIntents
 import com.gooseco.technicalrulesquiz.R
 import com.gooseco.technicalrulesquiz.data.model.AnsweredQuestion
 import com.gooseco.technicalrulesquiz.databinding.ItemAnswerReviewBinding
@@ -101,15 +100,14 @@ class AnswerReviewAdapter(
                     .setMessage(R.string.report_question_dialog_message)
                     .setNegativeButton(android.R.string.cancel, null)
                     .setPositiveButton(R.string.report_question_open_email) { _, _ ->
-                        val intent = Intent(Intent.ACTION_SENDTO).apply {
-                            data = Uri.parse("mailto:")
-                            putExtra(Intent.EXTRA_EMAIL, arrayOf(context.getString(R.string.developer_email)))
-                            putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.report_email_subject, question.id))
-                            putExtra(Intent.EXTRA_TEXT, context.getString(R.string.report_email_body, question.id, question.question))
-                        }
-                        if (intent.resolveActivity(context.packageManager) != null) {
-                            context.startActivity(intent)
-                        }
+                        EmailIntents.open(
+                            context,
+                            EmailIntents.compose(
+                                context.getString(R.string.developer_email),
+                                context.getString(R.string.report_email_subject, question.id),
+                                context.getString(R.string.report_email_body, question.id, question.question)
+                            )
+                        )
                     }
                     .show()
             }

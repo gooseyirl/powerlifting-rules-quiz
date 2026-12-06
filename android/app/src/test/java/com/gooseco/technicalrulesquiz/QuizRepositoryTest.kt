@@ -1,0 +1,45 @@
+package com.gooseco.technicalrulesquiz
+
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.gooseco.technicalrulesquiz.data.repository.QuizRepository
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/** The quiz reads shared/questions.json from the app's assets. */
+@RunWith(AndroidJUnit4::class)
+class QuizRepositoryTest {
+
+    private val repository = QuizRepository(ApplicationProvider.getApplicationContext())
+
+    @Test
+    fun questionsLoadFromTheBundledFile() {
+        val questions = repository.getAllQuestions()
+        assertTrue("no validated questions loaded", questions.size >= 10)
+        assertTrue(questions.all { it.status == "validated" })
+    }
+
+    @Test
+    fun everyQuestionIsWellFormed() {
+        val questions = repository.getAllQuestionsUnfiltered()
+        assertEquals("question ids must be unique", questions.size, questions.map { it.id }.toSet().size)
+        for (q in questions) {
+            assertTrue("question ${q.id} has no text", q.question.isNotBlank())
+            assertTrue("question ${q.id} needs at least 2 options", q.options.size >= 2)
+            assertTrue(
+                "question ${q.id} answer index ${q.correctAnswerIndex} is out of range",
+                q.correctAnswerIndex in q.options.indices
+            )
+            assertTrue("question ${q.id} has no rule number", q.ruleReference.ruleNumber.isNotBlank())
+        }
+    }
+
+    @Test
+    fun randomQuizHasTheRequestedNumberOfDistinctQuestions() {
+        val quiz = repository.getRandomQuestions(10)
+        assertEquals(10, quiz.size)
+        assertEquals(10, quiz.map { it.id }.toSet().size)
+    }
+}
