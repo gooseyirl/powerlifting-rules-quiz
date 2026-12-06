@@ -13,7 +13,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.MobileAds
+import com.gooseco.technicalrulesquiz.ads.AdsConsent
 import com.gooseco.technicalrulesquiz.BuildConfig
 import com.gooseco.technicalrulesquiz.R
 import com.gooseco.technicalrulesquiz.billing.BillingManager
@@ -62,7 +62,7 @@ class ReviewFragment : Fragment() {
         }
 
         if (BuildConfig.SHOW_ADS && !BillingManager.isAdsRemoved(requireContext())) {
-            MobileAds.initialize(requireContext()) {
+            AdsConsent.whenReady(requireContext()) {
                 if (_binding != null) {
                     binding.adView.loadAd(AdRequest.Builder().build())
                 }

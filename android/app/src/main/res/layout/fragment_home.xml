@@ -104,6 +104,18 @@
             android:focusable="true" />
 
         <TextView
+            android:id="@+id/privacy_settings"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/privacy_settings"
+            android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+            android:textColor="#9E9E9E"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone" />
+
+        <TextView
             android:id="@+id/version_info"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

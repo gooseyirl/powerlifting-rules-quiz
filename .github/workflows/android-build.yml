@@ -7,9 +7,9 @@ name: Android build check
 on:
   push:
     branches: ['main', 'claude/**']
-    paths: ['android/**', 'shared/**', '.github/workflows/android-build.yml']
+    paths: ['android/**', 'shared/**', '.github/**']
   pull_request:
-    paths: ['android/**', 'shared/**', '.github/workflows/android-build.yml']
+    paths: ['android/**', 'shared/**', '.github/**']
   workflow_dispatch:
 
 permissions:
@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
       - uses: gradle/actions/setup-gradle@v5
 
@@ -35,10 +35,22 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon --stacktrace bundleRelease assembleRelease
+          ./gradlew --no-daemon --stacktrace bundleRelease assembleRelease testDebugUnitTest
 
-      - name: List bundled assets
-        run: unzip -l android/app/build/outputs/bundle/release/*.aab | grep 'base/assets/' || true
+      - name: Check bundled assets (only questions.json)
+        run: |
+          unzip -l android/app/build/outputs/bundle/release/*.aab | grep 'base/assets/' | tee assets.txt
+          grep -q 'base/assets/questions.json' assets.txt
+          if grep -vE 'base/assets/(questions\.json|dexopt/.*)$' assets.txt; then
+            echo "::error::Unexpected files in the bundle's assets"; exit 1
+          fi
+
+      - name: Check R8 kept the questions.json models
+        run: |
+          python3 .github/scripts/check_r8_keeps.py android/app/build/outputs/mapping/release/mapping.txt \
+            'com.gooseco.technicalrulesquiz.data.model.QuizQuestion:id,question,options,correctAnswerIndex,ruleReference,explanation,ruleQuote,status' \
+            'com.gooseco.technicalrulesquiz.data.model.RuleReference:section,subsection,ruleNumber,pageNumber' \
+            'com.gooseco.technicalrulesquiz.data.repository.QuizRepository$QuestionData:version,lastUpdated,questions'
 
       - name: Save the unsigned bundle and R8 mapping
         uses: actions/upload-artifact@v5

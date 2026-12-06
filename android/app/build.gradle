@@ -42,6 +42,10 @@ android {
         }
     }
 
+    testOptions {
+        unitTests.includeAndroidResources = true
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
@@ -63,9 +67,10 @@ android {
 
     androidResources {
         // ../../shared also holds App Store screenshots and the iOS icon. Leave
-        // them out of the app (only questions.json is needed). The first part of
+        // them out of the app (only questions.json is needed), along with the old
+        // questions_old.json and questions_updated.json drafts in src/main/assets. The first part of
         // the pattern is AAPT's default list.
-        ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~:!app-store:!app_icon_no_transparency_1024.png'
+        ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~:!app-store:!app_icon_no_transparency_1024.png:!questions_*.json'
     }
 }
 
@@ -110,11 +115,17 @@ dependencies {
     // Google AdMob
     implementation 'com.google.android.gms:play-services-ads:25.4.0'
 
+    // Ad consent (Google User Messaging Platform)
+    implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+
     // Google Play Billing
     implementation 'com.android.billingclient:billing-ktx:9.1.0'
 
     // Testing
     testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.18.1'
+    testImplementation 'androidx.test:core-ktx:1.7.0'
+    testImplementation 'androidx.test.ext:junit-ktx:1.3.0'
     androidTestImplementation 'androidx.test.ext:junit:1.3.0'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
 }

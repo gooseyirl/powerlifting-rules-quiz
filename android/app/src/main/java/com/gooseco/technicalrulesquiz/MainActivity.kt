@@ -8,7 +8,8 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupActionBarWithNavController
-import com.google.android.gms.ads.MobileAds
+import com.gooseco.technicalrulesquiz.ads.AdsConsent
+import com.gooseco.technicalrulesquiz.billing.BillingManager
 import com.gooseco.technicalrulesquiz.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
@@ -33,7 +34,11 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        MobileAds.initialize(this)
+        // Ask for ad consent (where the law requires it) before any ad loads.
+        // Users who removed ads never see a consent form.
+        if (BuildConfig.SHOW_ADS && !BillingManager.isAdsRemoved(this)) {
+            AdsConsent.gather(this)
+        }
     }
 
     override fun onSupportNavigateUp(): Boolean {
