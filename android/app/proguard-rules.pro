@@ -1,37 +1,20 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# R8 rules for release builds (R8 full mode, code + resource shrinking).
+# AndroidX, Navigation, Gson 2.11+, Google Mobile Ads and Play Billing ship their
+# own consumer rules; only the app's own reflection-based code needs rules here.
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Keep line numbers so Play Console crash reports can be de-obfuscated with the
+# uploaded mapping.txt.
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
-
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
-
-# Keep data classes for JSON serialization
--keep class com.ipf.technicalrulesquiz.data.model.** { *; }
-
-# Gson specific classes
+# questions.json is parsed by Gson through reflection. Keep the models (and the
+# private QuestionData wrapper) with their field names and generic signatures.
+# This rule used to name the old com.ipf package, so it matched nothing after
+# the rename.
 -keepattributes Signature
 -keepattributes *Annotation*
--dontwarn sun.misc.**
--keep class com.google.gson.examples.android.model.** { <fields>; }
--keep class * extends com.google.gson.TypeAdapter
--keep class * implements com.google.gson.TypeAdapterFactory
--keep class * implements com.google.gson.JsonSerializer
--keep class * implements com.google.gson.JsonDeserializer
+-keep class com.gooseco.technicalrulesquiz.data.model.** { *; }
+-keep class com.gooseco.technicalrulesquiz.data.repository.QuizRepository$QuestionData { *; }
 -keepclassmembers,allowobfuscation class * {
   @com.google.gson.annotations.SerializedName <fields>;
 }

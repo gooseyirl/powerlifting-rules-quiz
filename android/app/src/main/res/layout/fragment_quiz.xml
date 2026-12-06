@@ -8,10 +8,18 @@
     android:orientation="vertical"
     tools:context=".ui.quiz.QuizFragment">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <!-- Scrolls when the window is short (landscape, split screen) so the
+         answers and Next button stay reachable. fillViewport keeps Next at the
+         bottom when everything fits. -->
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
+        android:fillViewport="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:padding="16dp">
 
         <com.google.android.material.progressindicator.LinearProgressIndicator
@@ -147,6 +155,8 @@
             app:layout_constraintVertical_bias="1.0" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </ScrollView>
 
     <com.google.android.gms.ads.AdView
         android:id="@+id/ad_view"
