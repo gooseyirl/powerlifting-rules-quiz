@@ -14,7 +14,7 @@ def admobBannerUnitId = localProperties.getProperty('admob.banner.unit.id', 'ca-
 
 android {
     namespace 'com.gooseco.technicalrulesquiz'
-    compileSdk 36
+    compileSdk 37
 
     defaultConfig {
         applicationId "com.gooseco.technicalrulesquiz"
@@ -77,7 +77,7 @@ kotlin {
 
 dependencies {
     // AndroidX Core
-    implementation 'androidx.core:core-ktx:1.17.0'
+    implementation 'androidx.core:core-ktx:1.19.1'
     implementation 'androidx.appcompat:appcompat:1.8.0'
     implementation 'androidx.activity:activity-ktx:1.13.0'
 
