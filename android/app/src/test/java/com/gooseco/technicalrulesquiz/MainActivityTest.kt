@@ -3,7 +3,6 @@ package com.gooseco.technicalrulesquiz
 import android.os.Looper
 import android.view.View
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.gooseco.technicalrulesquiz.ads.AdsConsent
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
 import org.junit.Before
@@ -19,37 +18,22 @@ import org.robolectric.annotation.Config
 @Config(qualifiers = "w411dp-h891dp-port")
 class MainActivityTest {
 
-    private val gateway = FakeConsentGateway()
     private lateinit var controller: ActivityController<MainActivity>
 
     @Before
     fun setUp() {
-        AdsConsent.resetForTest(gateway)
         controller = Robolectric.buildActivity(MainActivity::class.java).setup()
         shadowOf(Looper.getMainLooper()).idle()
     }
 
-    private fun privacySettings(): View = controller.get().findViewById(R.id.privacy_settings)
-
     @Test
-    fun launchAsksForAdConsent() {
-        assertEquals(1, gateway.consentRequests)
-    }
-
-    @Test
-    fun privacySettingsHiddenWhereConsentIsNotRequired() {
-        gateway.finishConsent()
-        assertEquals(View.GONE, privacySettings().visibility)
-    }
-
-    @Test
-    fun privacySettingsShownWhereConsentIsRequired() {
-        gateway.privacyOptionsRequired = true
-        gateway.finishConsent()
-        assertEquals(View.VISIBLE, privacySettings().visibility)
-
-        privacySettings().performClick()
-        assertEquals(1, gateway.privacyFormsShown)
+    fun homeHasNoAdOrPurchaseButtons() {
+        val activity = controller.get()
+        val ids = listOf("btn_remove_ads", "privacy_settings", "ad_view")
+        for (name in ids) {
+            val id = activity.resources.getIdentifier(name, "id", activity.packageName)
+            assertEquals("$name should be gone", 0, id)
+        }
     }
 
     @Test

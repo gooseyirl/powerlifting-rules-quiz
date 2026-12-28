@@ -1,6 +1,5 @@
 # R8 rules for release builds (R8 full mode, code + resource shrinking).
-# AndroidX, Navigation, Gson 2.11+, Google Mobile Ads and Play Billing ship their
-# own consumer rules; only the app's own reflection-based code needs rules here.
+# AndroidX, Navigation and Gson 2.11+ ship their own consumer rules; only the app's own reflection-based code needs rules here.
 
 # Keep line numbers so Play Console crash reports can be de-obfuscated with the
 # uploaded mapping.txt.

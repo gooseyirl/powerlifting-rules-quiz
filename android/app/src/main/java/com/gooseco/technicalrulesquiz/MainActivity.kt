@@ -8,8 +8,6 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupActionBarWithNavController
-import com.gooseco.technicalrulesquiz.ads.AdsConsent
-import com.gooseco.technicalrulesquiz.billing.BillingManager
 import com.gooseco.technicalrulesquiz.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
@@ -32,12 +30,6 @@ class MainActivity : AppCompatActivity() {
             )
             v.updatePadding(left = sides.left, right = sides.right)
             insets
-        }
-
-        // Ask for ad consent (where the law requires it) before any ad loads.
-        // Users who removed ads never see a consent form.
-        if (BuildConfig.SHOW_ADS && !BillingManager.isAdsRemoved(this)) {
-            AdsConsent.gather(this)
         }
     }
 

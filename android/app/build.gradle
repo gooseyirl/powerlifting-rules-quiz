@@ -2,16 +2,6 @@ plugins {
     id 'com.android.application'
 }
 
-// Load AdMob IDs from local.properties (not committed to git)
-// Falls back to test IDs if local.properties is not present
-def localProperties = new Properties()
-def localPropertiesFile = rootProject.file('local.properties')
-if (localPropertiesFile.exists()) {
-    localPropertiesFile.withReader('UTF-8') { reader -> localProperties.load(reader) }
-}
-def admobAppId = localProperties.getProperty('admob.app.id', 'ca-app-pub-3940256099942544~3347511713')
-def admobBannerUnitId = localProperties.getProperty('admob.banner.unit.id', 'ca-app-pub-3940256099942544/6300978111')
-
 android {
     namespace 'com.gooseco.technicalrulesquiz'
     compileSdk 37
@@ -20,17 +10,10 @@ android {
         applicationId "com.gooseco.technicalrulesquiz"
         minSdk 24
         targetSdk 36
-        versionCode 13
-        versionName "1.8.0"
+        versionCode 14
+        versionName "1.9.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-
-        // Inject AdMob IDs at build time
-        manifestPlaceholders = [admobAppId: admobAppId]
-        resValue "string", "admob_banner_ad_unit_id", admobBannerUnitId
-
-        // Set to true when AdMob account is approved and real IDs are in local.properties
-        buildConfigField "boolean", "SHOW_ADS", "true"
     }
 
     buildTypes {
@@ -56,7 +39,6 @@ android {
 
     buildFeatures {
         viewBinding true
-        buildConfig true
     }
 
     sourceSets {
@@ -114,15 +96,6 @@ dependencies {
 
     // Gson for JSON parsing
     implementation 'com.google.code.gson:gson:2.15.0'
-
-    // Google AdMob
-    implementation 'com.google.android.gms:play-services-ads:25.4.0'
-
-    // Ad consent (Google User Messaging Platform)
-    implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
-
-    // Google Play Billing
-    implementation 'com.android.billingclient:billing-ktx:9.1.0'
 
     // Testing
     testImplementation 'junit:junit:4.13.2'

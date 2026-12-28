@@ -10,7 +10,7 @@ Open **Actions > Release to Google Play > Run workflow**, leave
 **destination** on `signed bundle only`, and run it on `main`. When it's
 green, download the signed AAB and APK from the run's **Artifacts** section
 and upload them in Play Console yourself. This needs only the four
-`ANDROID_*` secrets (plus the AdMob ones where listed below), not
+`ANDROID_*` secrets, not
 `PLAY_SERVICE_ACCOUNT_JSON`.
 
 ## Promote a tested build to production
@@ -91,8 +91,6 @@ New repository secret**. Add:
 | `ANDROID_KEY_ALIAS` | the key alias (Android Studio shows it as "Key alias") |
 | `ANDROID_KEY_PASSWORD` | the key password (often the same as the keystore password) |
 | `PLAY_SERVICE_ACCOUNT_JSON` | the whole contents of the JSON file from step 2 |
-| `ADMOB_APP_ID` | your real AdMob app ID (the `admob.app.id` line in your `android/local.properties`) |
-| `ADMOB_BANNER_UNIT_ID` | your real banner unit ID (the `admob.banner.unit.id` line) |
 
 If one is missing, the first step of the run fails and names it.
 
