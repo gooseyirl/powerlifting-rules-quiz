@@ -25,10 +25,18 @@
 		9C615338F1933468C9337DAF /* QuizRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E8CA3CD2640E2FF8A4C5114 /* QuizRepository.swift */; };
 		B6C0DBB7663CA8ED19BFBAD9 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4954A3FC8505F3F119877B56 /* SettingsView.swift */; };
 		C93FE5C0BD1EDC2088471C44 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9712B24520D3001C8FE3233 /* AppTheme.swift */; };
+		194C03F1AAC801019B2D3A98 /* ReviewDemoUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B35672DA8AED660947790EE /* ReviewDemoUITests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
 		F44842C08F05FF0C0725B3B8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E2EFB7DE260883B300809DF4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0E9279D21D232B27D1272D36;
+			remoteInfo = PowerliftingQuiz;
+		};
+		5099DC7DAD93828C1BC79F50 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = E2EFB7DE260883B300809DF4 /* Project object */;
 			proxyType = 1;
@@ -59,10 +67,19 @@
 		DD17929665E219FA5CC534AF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		E03D50F47FE0A766C841D2AF /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		E09BA3D767A29CCB98C28C94 /* QuizView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizView.swift; sourceTree = "<group>"; };
+		63B4E9DCBFEDAE93917FF0DD /* PowerliftingQuizUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PowerliftingQuizUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8B35672DA8AED660947790EE /* ReviewDemoUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewDemoUITests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		5ED334B7552C5D6AFC49D6E6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0DC31FF5C94D21B63D9E6A45 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -101,6 +118,7 @@
 		3BE502415949AC885059E5B5 /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				63B4E9DCBFEDAE93917FF0DD /* PowerliftingQuizUITests.xctest */,
 				A94E91B685DAA557AC49B5C6 /* PowerliftingQuiz.app */,
 				13ED9BAEE59E572D4C178A5E /* PowerliftingQuizTests.xctest */,
 			);
@@ -147,6 +165,7 @@
 		CDF2AD99349FDC9450F6F2F4 = {
 			isa = PBXGroup;
 			children = (
+				B8660E33CA94DB84F3D56B1C /* PowerliftingQuizUITests */,
 				DED4D636F5EEEA6CD5CDC62C /* PowerliftingQuizTests */,
 				C36517F96C90DE3036399CBB /* Resources */,
 				1C3A17D1E5DBFCCA9D70C1A4 /* Shared */,
@@ -179,6 +198,14 @@
 				15E33E62030C53D3DE0DDE4D /* QuizViewModel.swift */,
 			);
 			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		B8660E33CA94DB84F3D56B1C /* PowerliftingQuizUITests */ = {
+			isa = PBXGroup;
+			children = (
+				8B35672DA8AED660947790EE /* ReviewDemoUITests.swift */,
+			);
+			path = PowerliftingQuizUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -221,6 +248,24 @@
 			productReference = 13ED9BAEE59E572D4C178A5E /* PowerliftingQuizTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		4087BD808B9048B43EFBFB05 /* PowerliftingQuizUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B61AE1DA1D13043A26F7124B /* Build configuration list for PBXNativeTarget "PowerliftingQuizUITests" */;
+			buildPhases = (
+				B4035BDE08FBE52A9D30A3EE /* Sources */,
+				0DC31FF5C94D21B63D9E6A45 /* Frameworks */,
+				60DBD5740741FEB159E861BD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				93ED56F6B5F7CD8B9042B4D1 /* PBXTargetDependency */,
+			);
+			name = PowerliftingQuizUITests;
+			productName = PowerliftingQuizUITests;
+			productReference = 63B4E9DCBFEDAE93917FF0DD /* PowerliftingQuizUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -230,6 +275,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					4087BD808B9048B43EFBFB05 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 0E9279D21D232B27D1272D36;
+					};
 					0E9279D21D232B27D1272D36 = {
 						DevelopmentTeam = RG72PZGLF9;
 					};
@@ -256,6 +305,7 @@
 			targets = (
 				0E9279D21D232B27D1272D36 /* PowerliftingQuiz */,
 				D1145011F63046DD8320913D /* PowerliftingQuizTests */,
+				4087BD808B9048B43EFBFB05 /* PowerliftingQuizUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -268,6 +318,13 @@
 				56BFDEEE42A745CE58F214DB /* Assets.xcassets in Resources */,
 				3A37381B17ED9732C8F69F31 /* PrivacyInfo.xcprivacy in Resources */,
 				404DF2C68E56EDE85A301CDA /* questions.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		60DBD5740741FEB159E861BD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -303,6 +360,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B4035BDE08FBE52A9D30A3EE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				194C03F1AAC801019B2D3A98 /* ReviewDemoUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -310,6 +375,11 @@
 			isa = PBXTargetDependency;
 			target = 0E9279D21D232B27D1272D36 /* PowerliftingQuiz */;
 			targetProxy = F44842C08F05FF0C0725B3B8 /* PBXContainerItemProxy */;
+		};
+		93ED56F6B5F7CD8B9042B4D1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0E9279D21D232B27D1272D36 /* PowerliftingQuiz */;
+			targetProxy = 5099DC7DAD93828C1BC79F50 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -518,6 +588,38 @@
 			};
 			name = Debug;
 		};
+		93EA195C13005A9F08025D3E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = RG72PZGLF9;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gooseco.technicalrulesquiz.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = PowerliftingQuiz;
+			};
+			name = Debug;
+		};
+		6314D8AC7A60C612E30D4EFF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = RG72PZGLF9;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gooseco.technicalrulesquiz.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = PowerliftingQuiz;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -547,6 +649,15 @@
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
+		};
+		B61AE1DA1D13043A26F7124B /* Build configuration list for PBXNativeTarget "PowerliftingQuizUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				93EA195C13005A9F08025D3E /* Debug */,
+				6314D8AC7A60C612E30D4EFF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 
