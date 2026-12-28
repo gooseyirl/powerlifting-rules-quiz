@@ -55,7 +55,7 @@ jobs:
       - name: No ad, consent or billing SDKs and no advertising ID permission
         run: |
           MAP=android/app/build/outputs/mapping/release/mapping.txt
-          if grep -E "^(com\.google\.android\.gms\.ads|com\.google\.android\.ump|com\.android\.billingclient)" "$MAP" | head; then
+          if grep -m 5 -E "^(com\.google\.android\.gms\.ads|com\.google\.android\.ump|com\.android\.billingclient)" "$MAP"; then
             echo "::error::An ads, consent or billing SDK is in the release build"; exit 1
           fi
           MANIFEST=$(find android/app/build/intermediates -path '*release*' -name AndroidManifest.xml | grep merged_manifest | head -1)
