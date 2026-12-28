@@ -28,6 +28,23 @@ targets:
         SWIFT_VERSION: "6.0"
         TARGETED_DEVICE_FAMILY: "1"
 
+  # The App Review demo video (ReviewDemoUITests), run only by the ReviewDemo scheme.
+  PowerliftingQuizUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: PowerliftingQuizUITests
+    dependencies:
+      - target: PowerliftingQuiz
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        PRODUCT_BUNDLE_IDENTIFIER: com.gooseco.technicalrulesquiz.uitests
+        INFOPLIST_FILE: ""
+        GENERATE_INFOPLIST_FILE: YES
+
   PowerliftingQuiz:
     type: application
     platform: iOS
@@ -65,3 +82,31 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: false
+
+schemes:
+  PowerliftingQuiz:
+    build:
+      targets:
+        PowerliftingQuiz: all
+    test:
+      config: Debug
+      targets:
+        - PowerliftingQuizTests
+  PowerliftingQuizTests:
+    build:
+      targets:
+        PowerliftingQuiz: all
+    test:
+      config: Debug
+      targets:
+        - PowerliftingQuizTests
+  # The App Review demo video only (.github/scripts/record_ios_review_demo.sh).
+  ReviewDemo:
+    build:
+      targets:
+        PowerliftingQuiz: all
+        PowerliftingQuizUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - PowerliftingQuizUITests

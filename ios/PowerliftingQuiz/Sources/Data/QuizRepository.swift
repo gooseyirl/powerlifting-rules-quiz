@@ -19,7 +19,12 @@ final class QuizRepository {
     }
 
     func randomQuestions(count: Int) -> [QuizQuestion] {
-        Array(allValidatedQuestions.shuffled().prefix(count))
+        #if DEBUG
+        // Review demo video (ReviewDemoUITests): a short quiz of the first questions, in order.
+        let demo = UserDefaults.standard.integer(forKey: "QuizDemoCount")
+        if demo > 0 { return Array(allValidatedQuestions.prefix(demo)) }
+        #endif
+        return Array(allValidatedQuestions.shuffled().prefix(count))
     }
 
     var availableSections: [String] {

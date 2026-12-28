@@ -1,0 +1,11 @@
+Powerlifting Quiz is a multiple-choice quiz on the International Powerlifting Federation (IPF) Technical Rules, for lifters, coaches and referees learning the rules (rated 4+).
+
+Setup and access: no account, login or setup is needed. Open the app, tap Start Quiz and pick a length. Settings is the gear at the top right. A demo video is attached.
+
+External services and data: none. The questions are bundled in the app, which works 100% offline and on-device; there are no analytics, no ads, and no data is collected. Two optional links leave the app: the official IPF rulebook PDF (opens in Safari) and "Suggest a question" / "Report question" (open the Mail app).
+
+Regional differences: none. The app is identical in all regions.
+
+Regulated industry or protected third-party content: the questions are original and cite rule numbers from the publicly available IPF Technical Rules, with a link to the official document. The app is independent and not affiliated with or endorsed by the IPF; it uses no IPF logos or images.
+
+In-App Purchases: none. There are no subscriptions or in-app purchases.
