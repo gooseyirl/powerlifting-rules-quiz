@@ -16,7 +16,13 @@ final class QuizViewModel {
 
     func startQuiz(count: Int, from repository: QuizRepository) {
         lastQuestionCount = count
-        questions = repository.randomQuestions(count: count)
+        startQuiz(questions: repository.randomQuestions(count: count))
+    }
+
+    /// Starts a quiz on these questions, in this order (the Debug demo scenes
+    /// use a fixed set).
+    func startQuiz(questions picked: [QuizQuestion]) {
+        questions = picked
         currentIndex = 0
         answeredQuestions = []
         totalQuestions = questions.count

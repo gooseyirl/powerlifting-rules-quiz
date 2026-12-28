@@ -1,6 +1,8 @@
 package com.gooseco.technicalrulesquiz
 
+import android.content.pm.ApplicationInfo
 import android.os.Bundle
+import androidx.core.os.bundleOf
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -30,6 +32,25 @@ class MainActivity : AppCompatActivity() {
             )
             v.updatePadding(left = sides.left, right = sides.right)
             insets
+        }
+
+        if (savedInstanceState == null) openDemoScene()
+    }
+
+    /** Debug builds only: open the screen named by `--es demo <scene>` (see [Demo]). */
+    private fun openDemoScene() {
+        val debuggable = (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        val scene = (if (debuggable) intent.getStringExtra("demo") else null) ?: return
+        Demo.scene = scene
+        Demo.reviewOpened = false
+        binding.root.post {
+            val navController = (supportFragmentManager
+                .findFragmentById(R.id.nav_host_fragment) as NavHostFragment).navController
+            when (scene) {
+                "setup" -> navController.navigate(R.id.action_home_to_quiz_setup)
+                "quiz", "result", "review" ->
+                    navController.navigate(R.id.quizFragment, bundleOf("questionCount" to 10))
+            }
         }
     }
 

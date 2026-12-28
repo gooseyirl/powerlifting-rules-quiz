@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import com.gooseco.technicalrulesquiz.Demo
 import com.gooseco.technicalrulesquiz.data.model.AnsweredQuestion
 import com.gooseco.technicalrulesquiz.data.model.QuizQuestion
 import com.gooseco.technicalrulesquiz.data.model.QuizResult
@@ -34,7 +35,11 @@ class QuizViewModel(application: Application) : AndroidViewModel(application) {
     private var questionStartTime = 0L
 
     fun startQuiz(numberOfQuestions: Int = 10) {
-        questions = repository.getRandomQuestions(numberOfQuestions)
+        questions = if (Demo.scene != null) {
+            Demo.questions(repository.getAllQuestions())
+        } else {
+            repository.getRandomQuestions(numberOfQuestions)
+        }
         currentIndex = 0
         answeredQuestions.clear()
         _totalQuestions.value = questions.size
@@ -87,6 +92,19 @@ class QuizViewModel(application: Application) : AndroidViewModel(application) {
             incorrectAnswers = incorrect,
             answeredQuestions = answeredQuestions
         )
+    }
+
+    /** Demo scenes only: answers every question (see [Demo.answersWrong]). */
+    fun answerAllForDemo() {
+        while (currentIndex < questions.size) {
+            val question = questions[currentIndex]
+            val wrong = Demo.answersWrong(currentIndex)
+            selectAnswer(
+                if (wrong) (question.correctAnswerIndex + 1) % question.options.size
+                else question.correctAnswerIndex
+            )
+            submitAnswer()
+        }
     }
 
     fun hasSelectedAnswer(): Boolean {
