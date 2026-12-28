@@ -1,0 +1,75 @@
+DISCLAIMER: This is an unofficial, independent app. It is not affiliated with, endorsed by, or associated with the International Powerlifting Federation (IPF).
+
+Master the IPF Technical Rules Book with this comprehensive quiz application!
+
+Powerlifting Rules Quiz is the perfect study companion for powerlifters, coaches, referees, and anyone interested in International Powerlifting Federation competition rules. This app helps you learn and test your knowledge of the technical rules governing IPF powerlifting meets.
+
+KEY FEATURES
+
+COMPREHENSIVE QUESTION BANK
+- Questions covering all major sections of the IPF Technical Rules Book
+- Equipment specifications (bars, discs, platforms)
+- Rules of performance (squat, bench press, deadlift)
+- Judging procedures and referee signals
+- Personal equipment regulations
+
+FLEXIBLE QUIZ EXPERIENCE
+- Choose from 10, 25, or 50 questions per session
+- Randomly selected questions each time
+- Multiple-choice format for easy learning
+- Visual progress tracking throughout the quiz
+
+DETAILED RESULTS & ANALYTICS
+- Comprehensive score summary with percentage
+- Pass/fail indication (70% passing threshold)
+- Breakdown of correct and incorrect answers
+
+IN-DEPTH ANSWER REVIEW
+- Review every question and answer after completing the quiz
+- See your answers compared to correct answers
+- Detailed explanations for each question
+- Exact rulebook references (section, rule number, page)
+- Tap any reference to open the relevant page in the official rulebook
+
+LEARN AS YOU GO
+- Every question includes the specific rule reference
+- Explanations help you understand the "why" behind each rule
+- Perfect for studying before competitions or certification
+- Great refresher for experienced lifters and officials
+
+CLEAN, NATIVE IOS DESIGN
+- Follows iOS design conventions
+- Supports Light, Dark, and System appearance modes
+- Easy-to-read text and clear layouts
+- Smooth navigation and intuitive controls
+
+PRIVACY-FIRST
+- No data collection or tracking
+- No user accounts required
+- All quiz content is bundled with the app
+
+WHO IS THIS FOR?
+
+- Powerlifters preparing for IPF competitions
+- Coaches training athletes in IPF rules
+- Aspiring and current IPF referees
+- Meet directors and technical officials
+- Anyone interested in learning powerlifting rules
+
+BASED ON OFFICIAL RULES
+
+All questions are based on the IPF Technical Rules Book (March 2026 version). The app is regularly updated to reflect the latest rule changes and clarifications.
+
+PERFECT FOR EXAM PREPARATION
+
+If you're preparing for IPF referee certification or simply want to ensure you understand the technical requirements for competition, this app provides an efficient and engaging way to study the rulebook.
+
+HOW IT WORKS
+
+1. Choose your quiz length: 10, 25, or 50 questions
+2. Select your answers from multiple choices
+3. Submit your quiz and see your results
+4. Review answers with rulebook references to learn from mistakes
+5. Retake the quiz to improve your score
+
+Download now and become an expert in IPF technical rules!
