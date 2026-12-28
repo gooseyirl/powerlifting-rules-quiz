@@ -11,6 +11,7 @@ import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
+import com.gooseco.technicalrulesquiz.Demo
 import com.gooseco.technicalrulesquiz.util.EmailIntents
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.gooseco.technicalrulesquiz.R
@@ -56,6 +57,16 @@ class QuizFragment : Fragment() {
         viewModel.startQuiz(questionCount)
         setupObservers()
         setupListeners()
+
+        when (Demo.scene) {
+            // After the first question is shown, pick its right answer.
+            "quiz" -> binding.root.post {
+                val index = currentQuestion?.correctAnswerIndex ?: return@post
+                radioButtons[index].isChecked = true
+                viewModel.selectAnswer(index)
+            }
+            "result", "review" -> viewModel.answerAllForDemo()
+        }
 
     }
 

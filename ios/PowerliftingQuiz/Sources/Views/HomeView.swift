@@ -8,7 +8,13 @@ struct HomeView: View {
     @Environment(QuizRepository.self) private var repository
     @Environment(\.openURL) private var openURL
 
-    @State private var showSettings = false
+    @State private var showSettings = {
+        #if DEBUG
+        return Demo.scene == "settings"
+        #else
+        return false
+        #endif
+    }()
     @State private var showSuggestDialog = false
 
     var body: some View {

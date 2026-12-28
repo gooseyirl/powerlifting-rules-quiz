@@ -11,6 +11,7 @@ import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
+import com.gooseco.technicalrulesquiz.Demo
 import com.gooseco.technicalrulesquiz.R
 import com.gooseco.technicalrulesquiz.databinding.FragmentResultBinding
 import com.gooseco.technicalrulesquiz.ui.quiz.QuizViewModel
@@ -41,6 +42,11 @@ class ResultFragment : Fragment() {
         }
 
         val result = viewModel.getQuizResult()
+
+        if (Demo.scene == "review" && !Demo.reviewOpened) {
+            Demo.reviewOpened = true
+            view.post { findNavController().navigate(R.id.action_result_to_review) }
+        }
 
         binding.resultTitle.text = getString(R.string.quiz_completed)
 
