@@ -92,6 +92,14 @@ schemes:
       config: Debug
       targets:
         - PowerliftingQuizTests
+  PowerliftingQuizTests:
+    build:
+      targets:
+        PowerliftingQuiz: all
+    test:
+      config: Debug
+      targets:
+        - PowerliftingQuizTests
   # The App Review demo video only (.github/scripts/record_ios_review_demo.sh).
   ReviewDemo:
     build:
