@@ -144,6 +144,15 @@ https://gooseyirl.github.io/ipf-technical-rules-book-quiz/
 https://gooseyirl.github.io/ipf-technical-rules-book-quiz/privacy-policy/
 ```
 
+## What's New — Version 1.9.0
+
+```
+The quiz is now completely ad-free, for everyone.
+
+• No ads, no tracking, no data collected
+• The Remove Ads purchase is no longer needed and has been removed
+```
+
 ## What's New — Version 1.7.2
 
 ```
@@ -159,11 +168,7 @@ Initial iOS release!
 
 ## App Store Privacy Nutrition Label
 
-**Data Not Collected** — this app does not collect any data from users.
-
-AdMob (advertising SDK) may collect the following, governed by Google's privacy policy:
-- Advertising identifiers (only if ATT permission is granted by the user)
-- Device information for ad serving
+**Data Not Collected** — this app does not collect any data from users. From 1.9.0 it has no ads and no third-party SDKs.
 
 ## Screenshots Required
 

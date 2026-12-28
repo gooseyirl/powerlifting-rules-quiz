@@ -43,9 +43,6 @@
     <string name="result_incorrect">INCORRECT</string>
     <string name="question_number_format">Q%1$d</string>
 
-    <!-- Remove Ads -->
-    <string name="remove_ads">Go ad-free</string>
-    <string name="ads_removed">Ads Removed</string>
 
     <!-- PDF Viewer -->
     <string name="ipf_rulebook">IPF Technical Rulebook</string>
@@ -66,7 +63,6 @@
     <string name="report_question_dialog_message">This will open your email app so you can send a report to the developer. You can describe the issue before sending.</string>
     <string name="report_question_open_email">Open Email</string>
     <string name="no_email_app">No email app found. You can email gooseyirl+plrulesquiz@gmail.com instead.</string>
-    <string name="privacy_settings">Privacy settings</string>
     <string name="developer_email">gooseyirl+plrulesquiz@gmail.com</string>
     <string name="report_email_subject">[Powerlifting Rules Quiz] Report Question #%1$d</string>
     <string name="report_email_body">Question ID: #%1$d\n\nQuestion: %2$s\n\n---\nPlease describe the issue:\n\n</string>

@@ -1,6 +1,6 @@
-# Privacy Policy for IPF Technical Rules Quiz
+# Privacy Policy for Powerlifting Rules Quiz
 
-**Last Updated: March 17, 2026**
+**Last Updated: December 28, 2026**
 
 ## Disclaimer
 
@@ -8,129 +8,64 @@ This is an unofficial, independent app. It is not affiliated with, endorsed by, 
 
 ## Introduction
 
-This Privacy Policy describes how IPF Technical Rules Quiz ("the App", "we", "our") handles information when you use our mobile application.
+This Privacy Policy describes how Powerlifting Rules Quiz ("the App", "we", "our") handles information when you use our mobile application on Android or iOS.
 
-## Information Collection and Use
+## We Do Not Collect Any Data
 
-### We DO NOT Collect Any Personal Information
-
-IPF Technical Rules Quiz is designed with privacy in mind. The app:
+Powerlifting Rules Quiz has no ads, no analytics and no tracking. The app:
 
 - Does NOT collect any personal information
 - Does NOT require user accounts or registration
 - Does NOT track user behaviour
-- Does NOT use analytics services
+- Does NOT show advertisements or use an advertising ID
+- Does NOT use analytics or crash reporting services
 - Does NOT store any data on external servers
 - Does NOT collect or use health or fitness data of any kind
 
-### Health and Fitness Data
-
-This app is an educational quiz about powerlifting rules. It does **not** collect, access, store, or share any health or fitness data. No information about your physical activity, body measurements, heart rate, or any other health-related data is accessed or used by this app.
-
-### Local Data Storage
+## Local Data Storage
 
 The app stores data only on your device:
 
-- **Quiz Progress**: Your current quiz session is stored temporarily in memory
-- **No Persistence**: Quiz results and answers are not saved permanently
-- **Rulebook Cache**: The IPF Technical Rulebook PDF is downloaded once and cached locally on your device to avoid repeated downloads. This file is stored in the app's private cache directory and is not shared.
-
-All session data is cleared when you exit the app or start a new quiz.
+- **Quiz Progress**: Your current quiz session is kept in memory and cleared when you leave the quiz
+- **Settings**: Your chosen theme (iOS) is saved on your device
+- **Rulebook Cache (Android)**: The IPF Technical Rulebook PDF is downloaded once and cached in the app's private cache directory so it doesn't need downloading again
 
 ## Internet Access
 
-The app uses the internet for the following purposes only:
-
-- **Rulebook Download**: The IPF Technical Rulebook PDF is downloaded from the official IPF website and cached on your device
-- **Advertising**: Google AdMob uses the internet to serve advertisements
-
-No personal data is transmitted as part of the rulebook download.
+The app uses the internet only to fetch the IPF Technical Rulebook PDF from the official IPF website (powerlifting.sport) when you open it. On iOS the rulebook opens in your browser. No personal data is sent by the app. As with any web page, the IPF website receives the standard information a browser or device sends when it downloads a file, such as your IP address.
 
 ## Permissions
 
-The app requests the following Android permissions:
+### Android
 
-- **INTERNET**: Required to download the IPF Technical Rulebook PDF and to serve advertisements via Google AdMob
-- **AD_ID (Advertising ID)**: Used by Google AdMob to serve relevant advertisements
+- **INTERNET**: Used only to download the IPF Technical Rulebook PDF
 
-The app does NOT request:
+### iOS
 
-- Location access
-- Camera access
-- Microphone access
-- Contacts access
-- Storage access beyond its own private cache
+The iOS app does not request any permissions.
+
+The app does NOT request location, camera, microphone, contacts or photo access.
 
 ## Third-Party Services
 
-### Advertising
-
-This app uses **Google AdMob** to display advertisements. AdMob may collect and use data to serve personalised ads, including:
-
-- **Advertising ID**: The Android Advertising ID (AAID) may be used to serve relevant ads
-- **Device information**: General device and network information used for ad serving
-
-AdMob's data collection is governed by Google's Privacy Policy: https://policies.google.com/privacy
-
-You can opt out of personalised ads at any time through your device settings:
-**Settings → Google → Ads → Opt out of Ads Personalisation**
-
-### In-App Purchases
-
-This app offers a one-time in-app purchase to remove advertisements, processed through **Google Play Billing**. Purchase transactions are handled entirely by Google. We do not collect or store any payment information. Google's Privacy Policy applies: https://policies.google.com/privacy
-
-### Other Services
-
-The app does NOT use any other third-party services, including:
-
-- No analytics services (e.g., Google Analytics, Firebase Analytics)
-- No crash reporting services
-- No social media integrations
-- No cloud services
+The app does not include any third-party services or SDKs: no advertising, no analytics, no crash reporting, no social media integrations and no cloud services.
 
 ## Children's Privacy
 
-Our app does not collect any information from anyone, including children under the age of 13. The app is safe for users of all ages.
-
-## Data Security
-
-We do not collect, store, or transmit any personal data:
-
-- There is no user data at risk
-- There are no servers storing your information
-- There is no account that could be compromised
-- Your quiz attempts are private and local to your device
-
-## Changes to This Privacy Policy
-
-We may update our Privacy Policy from time to time. We will notify users of any changes by:
-
-- Updating the "Last Updated" date at the top of this policy
-- Including update notes in app release notes
+The app does not collect any information from anyone, including children under the age of 13. It is safe for users of all ages.
 
 ## Your Rights
 
-Since we do not collect any personal data, there is:
+Since we do not collect any data, there is no data to access, delete, correct, export or restrict.
 
-- No data to access
-- No data to delete
-- No data to correct
-- No data to export
-- No data to restrict processing of
+## Changes to This Privacy Policy
+
+We may update this Privacy Policy from time to time. Changes will be shown by updating the "Last Updated" date at the top of this policy and in the app's release notes.
 
 ## Contact Us
 
-If you have questions about this Privacy Policy, please contact the developer through the Google Play Store listing.
-
-## Compliance
-
-This app complies with:
-
-- General Data Protection Regulation (GDPR)
-- California Consumer Privacy Act (CCPA)
-- Children's Online Privacy Protection Act (COPPA)
-- Google Play Store privacy requirements
+If you have questions about this Privacy Policy, email gooseyirl+plrulesquiz@gmail.com or contact the developer through the Google Play Store or Apple App Store listing.
 
 ---
 
-**Summary**: IPF Technical Rules Quiz collects no personal data. It uses the internet solely to download the IPF rulebook PDF and to serve ads via Google AdMob. It does not collect or use any health or fitness data.
+**Summary**: Powerlifting Rules Quiz collects no data. It has no ads, no analytics and no tracking. It uses the internet only to download the IPF rulebook.

@@ -11,13 +11,9 @@ import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
-import com.google.android.gms.ads.AdRequest
 import com.gooseco.technicalrulesquiz.util.EmailIntents
-import com.gooseco.technicalrulesquiz.ads.AdsConsent
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.gooseco.technicalrulesquiz.BuildConfig
 import com.gooseco.technicalrulesquiz.R
-import com.gooseco.technicalrulesquiz.billing.BillingManager
 import com.gooseco.technicalrulesquiz.data.model.QuizQuestion
 import com.gooseco.technicalrulesquiz.databinding.FragmentQuizBinding
 
@@ -61,15 +57,6 @@ class QuizFragment : Fragment() {
         setupObservers()
         setupListeners()
 
-        if (BuildConfig.SHOW_ADS && !BillingManager.isAdsRemoved(requireContext())) {
-            AdsConsent.whenReady(requireContext()) {
-                if (_binding != null) {
-                    binding.adView.loadAd(AdRequest.Builder().build())
-                }
-            }
-        } else {
-            binding.adView.visibility = View.GONE
-        }
     }
 
     private fun setupObservers() {
@@ -143,22 +130,7 @@ class QuizFragment : Fragment() {
             .show()
     }
 
-    override fun onResume() {
-        super.onResume()
-        if (BuildConfig.SHOW_ADS && !BillingManager.isAdsRemoved(requireContext())) {
-            binding.adView.resume()
-        }
-    }
-
-    override fun onPause() {
-        if (BuildConfig.SHOW_ADS && !BillingManager.isAdsRemoved(requireContext())) {
-            binding.adView.pause()
-        }
-        super.onPause()
-    }
-
     override fun onDestroyView() {
-        binding.adView.destroy()
         super.onDestroyView()
         _binding = null
     }

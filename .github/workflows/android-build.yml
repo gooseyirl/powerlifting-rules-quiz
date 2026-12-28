@@ -52,6 +52,19 @@ jobs:
             'com.gooseco.technicalrulesquiz.data.model.RuleReference:section,subsection,ruleNumber,pageNumber' \
             'com.gooseco.technicalrulesquiz.data.repository.QuizRepository$QuestionData:version,lastUpdated,questions'
 
+      - name: No ad, consent or billing SDKs and no advertising ID permission
+        run: |
+          MAP=android/app/build/outputs/mapping/release/mapping.txt
+          if grep -E "^(com\.google\.android\.gms\.ads|com\.google\.android\.ump|com\.android\.billingclient)" "$MAP" | head; then
+            echo "::error::An ads, consent or billing SDK is in the release build"; exit 1
+          fi
+          MANIFEST=$(find android/app/build/intermediates -path '*release*' -name AndroidManifest.xml | grep merged_manifest | head -1)
+          echo "Merged manifest: $MANIFEST"
+          if grep -E "AD_ID|ACCESS_ADSERVICES|BILLING" "$MANIFEST"; then
+            echo "::error::The release manifest still asks for an ads or billing permission"; exit 1
+          fi
+          echo "No ad SDKs or ad permissions found."
+
       - name: Save the unsigned bundle and R8 mapping
         uses: actions/upload-artifact@v5
         with:

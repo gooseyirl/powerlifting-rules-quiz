@@ -188,12 +188,4 @@
 
     </ScrollView>
 
-    <com.google.android.gms.ads.AdView
-        android:id="@+id/ad_view"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        app:adSize="BANNER"
-        app:adUnitId="@string/admob_banner_ad_unit_id" />
-
 </LinearLayout>
