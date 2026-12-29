@@ -54,10 +54,11 @@ class QuizRepository(private val context: Context) {
 
     /**
      * Get random validated questions for a quiz session, from [categoryIds]
-     * only when given. A pool smaller than [count] gives a shorter quiz.
+     * only when given, each with its options shuffled. A pool smaller than
+     * [count] gives a shorter quiz.
      */
     fun getRandomQuestions(count: Int, categoryIds: Set<String>? = null): List<QuizQuestion> {
-        return getQuestionsInCategories(categoryIds).shuffled().take(count)
+        return getQuestionsInCategories(categoryIds).shuffled().take(count).map { it.withShuffledOptions() }
     }
 
     /**

@@ -57,7 +57,7 @@ final class QuizRepository {
         let demo = UserDefaults.standard.integer(forKey: "QuizDemoCount")
         if demo > 0 { return Array(allValidatedQuestions.prefix(demo)) }
         #endif
-        return Array(questionsInSelectedCategories.shuffled().prefix(count))
+        return questionsInSelectedCategories.shuffled().prefix(count).map { $0.withShuffledOptions() }
     }
 
     var availableSections: [String] {

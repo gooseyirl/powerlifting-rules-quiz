@@ -111,6 +111,19 @@ final class QuizQuestionTests: XCTestCase {
         XCTAssertEqual(repository.selectedCategoryIDs, ["lifting-rules"])
     }
 
+    func testShuffledOptionsKeepTheRightAnswer() {
+        let repository = QuizRepository()
+        repository.loadIfNeeded()
+        for q in repository.allValidatedQuestions {
+            for _ in 0..<20 {
+                let s = q.withShuffledOptions()
+                XCTAssertEqual(Set(q.options), Set(s.options))
+                XCTAssertEqual(q.options[q.correctAnswerIndex], s.options[s.correctAnswerIndex], "question \(q.id)")
+                if q.pinLast == true { XCTAssertEqual(q.options.last, s.options.last) }
+            }
+        }
+    }
+
     private func makeResult(total: Int, correct: Int) -> QuizResult {
         QuizResult(
             totalQuestions: total,

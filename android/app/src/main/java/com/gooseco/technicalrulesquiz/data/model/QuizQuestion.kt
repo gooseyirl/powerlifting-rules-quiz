@@ -1,6 +1,7 @@
 package com.gooseco.technicalrulesquiz.data.model
 
 import com.google.gson.annotations.SerializedName
+import kotlin.random.Random
 
 data class QuizQuestion(
     @SerializedName("id")
@@ -29,8 +30,32 @@ data class QuizQuestion(
     val ruleQuote: String? = null,
 
     @SerializedName("status")
-    val status: String = "pending"  // "pending", "validated", "review_later", "rejected"
-)
+    val status: String = "pending",  // "pending", "validated", "review_later", "rejected"
+
+    /** The last option ("All of the above") stays last when the options are shuffled. */
+    @SerializedName("pinLast")
+    val pinLast: Boolean? = null
+) {
+    /**
+     * A copy with the options in random order and [correctAnswerIndex] moved to
+     * match. questions.json mostly lists the right answer first, so a quiz must
+     * never show the options in file order (the website shuffles them too).
+     */
+    fun withShuffledOptions(random: Random = Random.Default): QuizQuestion {
+        val order = options.indices.toMutableList()
+        if (pinLast == true && order.isNotEmpty()) {
+            val last = order.removeAt(order.lastIndex)
+            order.shuffle(random)
+            order.add(last)
+        } else {
+            order.shuffle(random)
+        }
+        return copy(
+            options = order.map { options[it] },
+            correctAnswerIndex = order.indexOf(correctAnswerIndex)
+        )
+    }
+}
 
 data class RuleReference(
     @SerializedName("section")
