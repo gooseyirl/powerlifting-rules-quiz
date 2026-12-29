@@ -15,6 +15,38 @@ the page it cites (`scripts/verify-questions.py`), and on `main` tags the
 commit `questions-<version>`, so any version can be found with
 `git show questions-2026-v2:shared/questions.json`.
 
+## 2026-v7 (2026-12-29)
+
+Five meet-day questions on conduct and the medal ceremony, each reviewed and
+approved by Paul:
+
+- Q61: medal ceremony dress code at World Championships (1 (13), p7)
+- Q62: the lifter is committed once the bar is announced ready (6.2 (a), p31)
+- Q63: hair should be fixed so the referees can judge (6.3 (9), p35)
+- Q64: entering and leaving the platform respectfully (6.3 (10), p35)
+- Q65: misconduct is first met with an official warning (6.3 (12), p35)
+
+## 2026-v6 (2026-12-29)
+
+Five more athlete-focused questions, each reviewed and approved by Paul:
+
+- Q56: the bench press "Start" command (4.2 (7), p22)
+- Q57: the bar touching the belt in the bench press is a no lift (4.2.1 (6), p24)
+- Q58: slight elbow or arm contact with the legs in the squat (4.1.1 (7), p21)
+- Q59: the deadlift grip is the lifter's choice (4.3 (1), p25)
+- Q60: wrist wraps are at most 1 m long (3.9, p18)
+
+## 2026-v5 (2026-12-29)
+
+Adds four categories (Paul's choice) for the quiz's topic filter, each a group
+of rulebook sections, listed in the top-level `categories`. Every question gets
+a `category` from its section; no question text, answer or citation changed.
+
+- Lifting Rules: section 4 (19 questions)
+- Personal Equipment: section 3 (13)
+- Competition Procedure: sections 1, 5, 6, 9, 10 (13)
+- Officials and Meet Equipment: sections 2, 7, 8 (10)
+
 ## 2026-v4 (2026-12-29)
 
 Five new athlete-focused questions, each reviewed and approved by Paul:

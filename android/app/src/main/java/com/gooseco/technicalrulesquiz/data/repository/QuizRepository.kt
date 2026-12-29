@@ -3,12 +3,14 @@ package com.gooseco.technicalrulesquiz.data.repository
 import android.content.Context
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
+import com.gooseco.technicalrulesquiz.data.model.QuizCategory
 import com.gooseco.technicalrulesquiz.data.model.QuizQuestion
 import java.io.IOException
 
 class QuizRepository(private val context: Context) {
 
     private var cachedQuestions: List<QuizQuestion>? = null
+    private var cachedCategories: List<QuizCategory> = emptyList()
 
     /**
      * Load all questions from the JSON asset file
@@ -21,6 +23,7 @@ class QuizRepository(private val context: Context) {
             val gson = Gson()
             val questionData = gson.fromJson(jsonString, QuestionData::class.java)
             val questions = questionData?.questions ?: emptyList()
+            cachedCategories = questionData?.categories ?: emptyList()
             cachedQuestions = questions
             questions
         } catch (e: Exception) {
@@ -37,12 +40,25 @@ class QuizRepository(private val context: Context) {
         return loadQuestionsFromJson().filter { it.status == "validated" }
     }
 
+    /** The question bank's categories that have validated questions, in file order. */
+    fun getCategories(): List<QuizCategory> {
+        val questions = getAllQuestions()
+        return cachedCategories.filter { c -> questions.any { it.category == c.id } }
+    }
+
+    /** Validated questions in any of [categoryIds]; null means every category. */
+    fun getQuestionsInCategories(categoryIds: Set<String>?): List<QuizQuestion> {
+        val questions = getAllQuestions()
+        return if (categoryIds == null) questions else questions.filter { it.category in categoryIds }
+    }
+
     /**
-     * Get random validated questions for a quiz session
+     * Get random validated questions for a quiz session, from [categoryIds]
+     * only when given, each with its options shuffled. A pool smaller than
+     * [count] gives a shorter quiz.
      */
-    fun getRandomQuestions(count: Int): List<QuizQuestion> {
-        val validatedQuestions = getAllQuestions()
-        return validatedQuestions.shuffled().take(count)
+    fun getRandomQuestions(count: Int, categoryIds: Set<String>? = null): List<QuizQuestion> {
+        return getQuestionsInCategories(categoryIds).shuffled().take(count).map { it.withShuffledOptions() }
     }
 
     /**
@@ -87,6 +103,7 @@ class QuizRepository(private val context: Context) {
     private data class QuestionData(
         @SerializedName("version") val version: String,
         @SerializedName("lastUpdated") val lastUpdated: String,
+        @SerializedName("categories") val categories: List<QuizCategory>?,
         @SerializedName("questions") val questions: List<QuizQuestion>
     )
 }

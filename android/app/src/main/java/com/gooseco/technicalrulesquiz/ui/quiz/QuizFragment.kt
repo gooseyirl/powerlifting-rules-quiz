@@ -54,7 +54,8 @@ class QuizFragment : Fragment() {
         }
 
         val questionCount = arguments?.getInt("questionCount", 10) ?: 10
-        viewModel.startQuiz(questionCount)
+        val categories = arguments?.getStringArray("categories")?.toSet()
+        viewModel.startQuiz(questionCount, categories)
         setupObservers()
         setupListeners()
 

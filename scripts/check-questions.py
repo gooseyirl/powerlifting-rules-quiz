@@ -25,6 +25,21 @@ if not re.fullmatch(r"\d{4}-v\d+", version):
 if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", data.get("lastUpdated", "")):
     errors.append("lastUpdated is not YYYY-MM-DD")
 
+# Categories group rulebook sections for the quiz's topic filter. Every section
+# belongs to exactly one category, and a question's category follows its section.
+cats = data.get("categories", [])
+cat_of = {}
+for c in cats:
+    if not c.get("id") or not c.get("name"):
+        errors.append(f"category {c} needs an id and a name")
+    for sec in c.get("sections", []):
+        if sec in cat_of:
+            errors.append(f"section '{sec}' is in two categories")
+        cat_of[sec] = c.get("id")
+missing = SECTIONS - set(cat_of)
+if missing:
+    errors.append(f"sections in no category: {sorted(missing)}")
+
 ids = [q.get("id") for q in data["questions"]]
 dupes = sorted({i for i in ids if ids.count(i) > 1})
 if dupes:
@@ -39,6 +54,9 @@ for q in data["questions"]:
         errors.append(f"Q{q['id']}: difficulty '{q.get('difficulty')}'")
     if q.get("ruleReference", {}).get("section") not in SECTIONS:
         errors.append(f"Q{q['id']}: section '{q.get('ruleReference', {}).get('section')}' is not a rulebook section")
+    want = cat_of.get(q.get("ruleReference", {}).get("section"))
+    if q.get("category") != want:
+        errors.append(f"Q{q['id']}: category '{q.get('category')}' should be '{want}' for its section")
     if not q.get("ruleQuote") or not q.get("ruleReference", {}).get("pageNumber"):
         errors.append(f"Q{q['id']}: no ruleQuote or pageNumber")
 

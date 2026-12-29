@@ -42,4 +42,41 @@ class QuizRepositoryTest {
         assertEquals(10, quiz.size)
         assertEquals(10, quiz.map { it.id }.toSet().size)
     }
+
+    @Test
+    fun everyQuestionHasOneOfTheBanksCategories() {
+        val categories = repository.getCategories().map { it.id }.toSet()
+        assertEquals(4, categories.size)
+        for (q in repository.getAllQuestions()) {
+            assertTrue("question ${q.id} category ${q.category}", q.category in categories)
+        }
+    }
+
+    @Test
+    fun aQuizOnlyDrawsFromTheChosenCategories() {
+        val chosen = setOf("lifting-rules", "personal-equipment")
+        val pool = repository.getQuestionsInCategories(chosen)
+        assertTrue(pool.isNotEmpty())
+        val quiz = repository.getRandomQuestions(50, chosen)
+        assertEquals(pool.size.coerceAtMost(50), quiz.size)
+        assertTrue(quiz.all { it.category in chosen })
+    }
+
+    @Test
+    fun shuffledOptionsKeepTheRightAnswer() {
+        for (q in repository.getAllQuestions()) {
+            repeat(20) {
+                val s = q.withShuffledOptions()
+                assertEquals(q.options.toSet(), s.options.toSet())
+                assertEquals("question ${q.id}", q.options[q.correctAnswerIndex], s.options[s.correctAnswerIndex])
+                if (q.pinLast == true) assertEquals(q.options.last(), s.options.last())
+            }
+        }
+    }
+
+    @Test
+    fun aQuizSpreadsTheRightAnswersOverEverySlot() {
+        val slots = (1..20).flatMap { repository.getRandomQuestions(50) }.map { it.correctAnswerIndex }.toSet()
+        assertEquals(setOf(0, 1, 2, 3), slots)
+    }
 }

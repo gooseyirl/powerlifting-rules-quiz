@@ -407,6 +407,7 @@ footer a{color:var(--mute)}
       </div>
       <p class="lede">Multiple choice, straight from the rulebook. Every answer cites the rule it came from.</p>
       <div class="meta-row" id="meta"></div>
+      <div class="meta-row" id="cats" aria-label="Topics"></div>
       <div>
         <button class="btn" id="go">Start Quiz</button>
         <p class="hint">Press <span class="key">1</span>–<span class="key">4</span> to answer, <span class="key">Enter</span> to continue</p>
@@ -490,6 +491,7 @@ const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).
     const r = await fetch(QUESTIONS, { cache: 'no-cache' });
     const data = await r.json();
     bank = data.questions.filter(q => q.status === 'validated');
+    cats = (data.categories || []).filter(c => bank.some(q => q.category === c.id));
     if (data.version) $('qver').textContent = ' \u00B7 Questions ' + data.version;
   } catch (e) {
     console.error('Could not load questions:', e);
@@ -501,6 +503,8 @@ const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).
     return;
   }
 
+  restoreCats();
+  buildCats();
   buildFilters();
 
   $('go').addEventListener('click', start);
@@ -601,11 +605,50 @@ try {
   }
 } catch (e) { /* private mode, blocked storage — keep the default */ }
 
-const picked = () => bank.filter(q => on.has(q.difficulty));
+/* Topics: the question bank's categories, each a group of rulebook sections.
+   All are on until the visitor turns some off; the choice is remembered. */
+const CAT_STORE = 'plq.cats';
+let cats = [], catOn = null;
+
+function restoreCats() {
+  catOn = new Set(cats.map(c => c.id));
+  try {
+    const saved = JSON.parse(localStorage.getItem(CAT_STORE));
+    if (Array.isArray(saved)) {
+      const valid = saved.filter(id => catOn.has(id));
+      if (valid.length) catOn = new Set(valid);
+    }
+  } catch (e) { /* blocked storage — keep them all */ }
+}
+
+const topical = () => cats.length ? bank.filter(q => catOn.has(q.category)) : bank;
+const picked = () => topical().filter(q => on.has(q.difficulty));
+
+function buildCats() {
+  if (!cats.length) return;
+  const n = {};
+  bank.forEach(q => { n[q.category] = (n[q.category] || 0) + 1; });
+  $('cats').innerHTML = cats.map(c =>
+    `<button type="button" class="chip" data-cat="${esc(c.id)}" aria-pressed="${catOn.has(c.id)}">
+       <span class="count">${n[c.id]}</span> ${esc(c.name)}
+     </button>`).join('');
+  $('cats').querySelectorAll('button.chip[data-cat]').forEach(b =>
+    b.addEventListener('click', () => toggleCat(b.dataset.cat)));
+}
+
+function toggleCat(id) {
+  catOn.has(id) ? catOn.delete(id) : catOn.add(id);
+  // Turning the last one off would leave nothing to ask — turn the others back on
+  if (!catOn.size) cats.forEach(c => catOn.add(c.id));
+  $('cats').querySelectorAll('button.chip[data-cat]').forEach(b =>
+    b.setAttribute('aria-pressed', catOn.has(b.dataset.cat)));
+  try { localStorage.setItem(CAT_STORE, JSON.stringify([...catOn])); } catch (e) { /* ignore */ }
+  buildFilters();   // difficulty counts follow the chosen topics
+}
 
 function buildFilters() {
   const n = {};
-  bank.forEach(q => { n[q.difficulty] = (n[q.difficulty] || 0) + 1; });
+  topical().forEach(q => { n[q.difficulty] = (n[q.difficulty] || 0) + 1; });
   const tiers = TIERS.filter(t => n[t]);
 
   // Never leave the visitor with a selection that yields no questions
@@ -666,7 +709,7 @@ function paintCount() {
 function draw() {
   const tiers = TIERS.filter(t => on.has(t));
   const pool = {};
-  tiers.forEach(t => pool[t] = shuffle(bank.filter(q => q.difficulty === t)));
+  tiers.forEach(t => pool[t] = shuffle(topical().filter(q => q.difficulty === t)));
 
   const target = Math.min(chosenLength(), tiers.reduce((n, t) => n + pool[t].length, 0));
   const take = Object.fromEntries(tiers.map(t => [t, 0]));

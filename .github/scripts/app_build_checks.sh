@@ -11,9 +11,10 @@ if grep -vE 'base/assets/(questions\.json|dexopt/.*)$' assets.txt; then
 fi
 
 python3 .github/scripts/check_r8_keeps.py android/app/build/outputs/mapping/release/mapping.txt \
-  'com.gooseco.technicalrulesquiz.data.model.QuizQuestion:id,question,options,correctAnswerIndex,ruleReference,explanation,ruleQuote,status' \
+  'com.gooseco.technicalrulesquiz.data.model.QuizQuestion:id,question,options,correctAnswerIndex,ruleReference,category,explanation,ruleQuote,status,pinLast' \
   'com.gooseco.technicalrulesquiz.data.model.RuleReference:section,subsection,ruleNumber,pageNumber' \
-  'com.gooseco.technicalrulesquiz.data.repository.QuizRepository$QuestionData:version,lastUpdated,questions'
+  'com.gooseco.technicalrulesquiz.data.repository.QuizRepository$QuestionData:version,lastUpdated,categories,questions' \
+  'com.gooseco.technicalrulesquiz.data.model.QuizCategory:id,name,sections'
 
 MAP=android/app/build/outputs/mapping/release/mapping.txt
 if grep -m 5 -E "^(com\.google\.android\.gms\.ads|com\.google\.android\.ump|com\.android\.billingclient)" "$MAP"; then

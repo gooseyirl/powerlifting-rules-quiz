@@ -21,6 +21,10 @@ struct QuizSetupView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
+                if !repository.categories.isEmpty {
+                    topics
+                }
+
                 Text("How many questions would you like?")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -61,5 +65,49 @@ struct QuizSetupView: View {
         .navigationTitle("Choose Quiz Length")
         .navigationBarTitleDisplayMode(.large)
         .background(Color(.systemGroupedBackground))
+    }
+
+    /// One row per category to tick or untick; at least one stays ticked.
+    private var topics: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Topics")
+                .font(.headline)
+                .padding(.horizontal, 4)
+            VStack(spacing: 0) {
+                ForEach(repository.categories) { category in
+                    let on = repository.selectedCategoryIDs.contains(category.id)
+                    Button {
+                        repository.toggle(category)
+                    } label: {
+                        HStack {
+                            Image(systemName: on ? "checkmark.circle.fill" : "circle")
+                                .foregroundStyle(on ? Color.blue : Color.secondary)
+                                .font(.title3)
+                            Text(category.name)
+                                .foregroundStyle(.primary)
+                            Spacer()
+                            Text("\(repository.questionCount(in: category))")
+                                .foregroundStyle(.secondary)
+                        }
+                        .padding(.horizontal)
+                        .padding(.vertical, 12)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(category.name)
+                    .accessibilityValue(on ? "Included" : "Not included")
+                    if category.id != repository.categories.last?.id {
+                        Divider().padding(.leading)
+                    }
+                }
+            }
+            .background(Color(.secondarySystemGroupedBackground))
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+            let n = repository.questionsInSelectedCategories.count
+            Text(n == 1 ? "1 question in these topics" : "\(n) questions in these topics")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 4)
+        }
     }
 }
