@@ -15,6 +15,17 @@ the page it cites (`scripts/verify-questions.py`), and on `main` tags the
 commit `questions-<version>`, so any version can be found with
 `git show questions-2026-v2:shared/questions.json`.
 
+## 2026-v7 (2026-12-29)
+
+Five meet-day questions on conduct and the medal ceremony, each reviewed and
+approved by Paul:
+
+- Q61: medal ceremony dress code at World Championships (1 (13), p7)
+- Q62: the lifter is committed once the bar is announced ready (6.2 (a), p31)
+- Q63: hair should be fixed so the referees can judge (6.3 (9), p35)
+- Q64: entering and leaving the platform respectfully (6.3 (10), p35)
+- Q65: misconduct is first met with an official warning (6.3 (12), p35)
+
 ## 2026-v6 (2026-12-29)
 
 Five more athlete-focused questions, each reviewed and approved by Paul:

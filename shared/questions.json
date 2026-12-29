@@ -1,5 +1,5 @@
 {
-  "version": "2026-v6",
+  "version": "2026-v7",
   "lastUpdated": "2026-12-29",
   "source": "IPF Technical Rulebook, effective 01.03.2026 (v3)",
   "categories": [
@@ -1311,6 +1311,111 @@
         "pageNumber": 18
       },
       "ruleQuote": "Wrists wraps shall not exceed 1 m in length and 8 cm in width. Any sleeves and Velcro patches/tabs for securing must be incorporated within the one-meter length.",
+      "status": "validated"
+    },
+    {
+      "id": 61,
+      "question": "At a World Championships medal ceremony, what must a lifter wear?",
+      "options": [
+        "Full team tracksuit, t-shirt and athletic footwear",
+        "Their lifting singlet and a t-shirt",
+        "Anything, as long as it shows their nation",
+        "Their team t-shirt and shorts"
+      ],
+      "correctAnswerIndex": 0,
+      "difficulty": "medium",
+      "category": "competition-procedure",
+      "ruleReference": {
+        "section": "General Rules of Powerlifting",
+        "subsection": "",
+        "ruleNumber": "1 (13)",
+        "pageNumber": 7
+      },
+      "ruleQuote": "Dress code for athletes at World Championships medal ceremonies is – full team track suit, t-shirt, athletic footwear. Compliance will be monitored by the Technical Controller for the session. Failure to adhere to these requirements shall disqualify the lifter from receiving the medal(s) on the platform, although their place in contest results will stand.",
+      "status": "validated"
+    },
+    {
+      "id": 62,
+      "question": "When is a lifter committed to taking their attempt?",
+      "options": [
+        "When the Speaker announces the bar is ready",
+        "When they step onto the platform",
+        "When they submit their attempt card",
+        "When the Chief Referee gives the start signal"
+      ],
+      "correctAnswerIndex": 0,
+      "difficulty": "medium",
+      "category": "competition-procedure",
+      "ruleReference": {
+        "section": "Order of Competition",
+        "subsection": "Responsibilities of the Officials",
+        "ruleNumber": "6.2 (a)",
+        "pageNumber": 31
+      },
+      "ruleQuote": "When the Speaker announces that the bar is ready and calls the lifter to the platform, the clock will begin. To clarify, - when the Speaker announces that the bar is “ready/loaded”, then the lifter is committed to the attempt.",
+      "status": "validated"
+    },
+    {
+      "id": 63,
+      "question": "What does the rulebook say about a lifter's hair?",
+      "options": [
+        "It should be fixed (braided or tied back) so the referees can judge the lift",
+        "It must be in one of the IPF approved hairstyles",
+        "It must be cut above the shoulders",
+        "There is no rule about hair"
+      ],
+      "correctAnswerIndex": 0,
+      "difficulty": "easy",
+      "category": "competition-procedure",
+      "ruleReference": {
+        "section": "Order of Competition",
+        "subsection": "Miscellaneous Rules",
+        "ruleNumber": "6.3 (9)",
+        "pageNumber": 35
+      },
+      "ruleQuote": "Athlete’s hair should be fixed (braided or tied back) in such a way as to not interfere with the referees’ ability to judge the lift.",
+      "status": "validated"
+    },
+    {
+      "id": 64,
+      "question": "How are lifters expected to enter and leave the platform?",
+      "options": [
+        "Respectfully, without throwing their belt on the floor",
+        "Only after bowing to the referees",
+        "Only once the referees are satisfied with their judgement",
+        "Escorted by a spotter/loader"
+      ],
+      "correctAnswerIndex": 0,
+      "difficulty": "easy",
+      "category": "competition-procedure",
+      "ruleReference": {
+        "section": "Order of Competition",
+        "subsection": "Miscellaneous Rules",
+        "ruleNumber": "6.3 (10)",
+        "pageNumber": 35
+      },
+      "ruleQuote": "Lifters are expected to enter and exit the lifting area or platform in a respectful manner, refraining from discarding their belt on the floor or engaging in any conduct that may be harmful to the integrity of the sport.",
+      "status": "validated"
+    },
+    {
+      "id": 65,
+      "question": "A lifter's misconduct near the platform is likely to discredit the sport. What happens first?",
+      "options": [
+        "They are officially warned",
+        "They are disqualified straight away",
+        "Their last attempt is cancelled",
+        "They are fined"
+      ],
+      "correctAnswerIndex": 0,
+      "difficulty": "medium",
+      "category": "competition-procedure",
+      "ruleReference": {
+        "section": "Order of Competition",
+        "subsection": "Miscellaneous Rules",
+        "ruleNumber": "6.3 (12)",
+        "pageNumber": 35
+      },
+      "ruleQuote": "Any lifter or coach, who by reason of his misconduct upon or near the competition platform is likely to discredit the sport, shall be officially warned. If the misconduct continues, the Jury, or Referees in the absence of the Jury, may disqualify the lifter or coach and order the lifter or coach to leave the venue.",
       "status": "validated"
     }
   ]
