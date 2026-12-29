@@ -1,6 +1,6 @@
 {
-  "version": "2026-v2",
-  "lastUpdated": "2026-09-08",
+  "version": "2026-v3",
+  "lastUpdated": "2026-12-29",
   "source": "IPF Technical Rulebook, effective 01.03.2026 (v3)",
   "questions": [
     {
@@ -55,7 +55,7 @@
       "correctAnswerIndex": 0,
       "difficulty": "medium",
       "ruleReference": {
-        "section": "Powerlifts and Rules of Performance",
+        "section": "Powerlifting and Rules of Performance",
         "subsection": "Squat",
         "ruleNumber": "4.1 (3)",
         "pageNumber": 21
@@ -75,7 +75,7 @@
       "correctAnswerIndex": 2,
       "difficulty": "medium",
       "ruleReference": {
-        "section": "Powerlifts and Rules of Performance",
+        "section": "Powerlifting and Rules of Performance",
         "subsection": "Squat",
         "ruleNumber": "4.1 (6)",
         "pageNumber": 21
@@ -155,7 +155,7 @@
       "correctAnswerIndex": 0,
       "difficulty": "medium",
       "ruleReference": {
-        "section": "Powerlifts and Rules of Performance",
+        "section": "Powerlifting and Rules of Performance",
         "subsection": "Bench Press",
         "ruleNumber": "4.2 (2)",
         "pageNumber": 22
@@ -295,7 +295,7 @@
       "correctAnswerIndex": 0,
       "difficulty": "hard",
       "ruleReference": {
-        "section": "Powerlifts and Rules of Performance",
+        "section": "Powerlifting and Rules of Performance",
         "subsection": "Squat",
         "ruleNumber": "4.1 (1)",
         "pageNumber": 20
@@ -315,7 +315,7 @@
       "correctAnswerIndex": 0,
       "difficulty": "easy",
       "ruleReference": {
-        "section": "Powerlifts and Rules of Performance",
+        "section": "Powerlifting and Rules of Performance",
         "subsection": "Squat",
         "ruleNumber": "4.1 (2)",
         "pageNumber": 21
@@ -375,7 +375,7 @@
       "correctAnswerIndex": 0,
       "difficulty": "hard",
       "ruleReference": {
-        "section": "Powerlifts and Rules of Performance",
+        "section": "Powerlifting and Rules of Performance",
         "subsection": "Causes for Disqualification of a Deadlift",
         "ruleNumber": "4.3.1 (5)",
         "pageNumber": 25
@@ -455,7 +455,7 @@
       "correctAnswerIndex": 0,
       "difficulty": "medium",
       "ruleReference": {
-        "section": "Powerlifts and Rules of Performance",
+        "section": "Powerlifting and Rules of Performance",
         "subsection": "Bench Press",
         "ruleNumber": "4.2 (5)",
         "pageNumber": 22
@@ -475,7 +475,7 @@
       "correctAnswerIndex": 0,
       "difficulty": "medium",
       "ruleReference": {
-        "section": "Powerlifts and Rules of Performance",
+        "section": "Powerlifting and Rules of Performance",
         "subsection": "Bench Press",
         "ruleNumber": "4.2 (8)",
         "pageNumber": 22
@@ -616,7 +616,7 @@
       "correctAnswerIndex": 0,
       "difficulty": "medium",
       "ruleReference": {
-        "section": "Powerlifts and Rules of Performance",
+        "section": "Powerlifting and Rules of Performance",
         "subsection": "Squat",
         "ruleNumber": "4.1 (2)",
         "pageNumber": 21
@@ -676,7 +676,7 @@
       "correctAnswerIndex": 0,
       "difficulty": "hard",
       "ruleReference": {
-        "section": "Powerlifts and Rules of Performance",
+        "section": "Powerlifting and Rules of Performance",
         "subsection": "Causes for Disqualification of a Deadlift",
         "ruleNumber": "4.3.1 (7)",
         "pageNumber": 26
@@ -690,7 +690,7 @@
           "If the bar settles as the shoulders come back (slightly downward on completion) this should not be reason to disqualify the lift."
         ],
         "ruleReference": {
-          "section": "Powerlifts and Rules of Performance",
+          "section": "Powerlifting and Rules of Performance",
           "subsection": "Deadlift",
           "ruleNumber": "4.3 (4), 4.3.1 (4)–(5)",
           "pageNumber": 25
@@ -749,7 +749,7 @@
       "correctAnswerIndex": 0,
       "difficulty": "easy",
       "ruleReference": {
-        "section": "Powerlifts and Rules of Performance",
+        "section": "Powerlifting and Rules of Performance",
         "subsection": "Bench Press",
         "ruleNumber": "4.2 (8)",
         "pageNumber": 22
@@ -849,7 +849,7 @@
       "correctAnswerIndex": 0,
       "difficulty": "easy",
       "ruleReference": {
-        "section": "Powerlifts and Rules of Performance",
+        "section": "Powerlifting and Rules of Performance",
         "subsection": "Bench Press",
         "ruleNumber": "4.2 (2)",
         "pageNumber": 22
@@ -929,7 +929,7 @@
       "correctAnswerIndex": 0,
       "difficulty": "easy",
       "ruleReference": {
-        "section": "Powerlifts and Rules of Performance",
+        "section": "Powerlifting and Rules of Performance",
         "subsection": "Squat",
         "ruleNumber": "4.1 (5)",
         "pageNumber": 21
@@ -949,7 +949,7 @@
       "correctAnswerIndex": 0,
       "difficulty": "medium",
       "ruleReference": {
-        "section": "Powerlifts and Rules of Performance",
+        "section": "Powerlifting and Rules of Performance",
         "subsection": "Squat",
         "ruleNumber": "4.1 (3)",
         "pageNumber": 21
@@ -969,7 +969,7 @@
       "correctAnswerIndex": 1,
       "difficulty": "hard",
       "ruleReference": {
-        "section": "Powerlifts and Rules of Performance",
+        "section": "Powerlifting and Rules of Performance",
         "subsection": "Bench Press",
         "ruleNumber": "4.2 (3)",
         "pageNumber": 22
@@ -1009,7 +1009,7 @@
       "correctAnswerIndex": 0,
       "difficulty": "hard",
       "ruleReference": {
-        "section": "Powerlifts and Rules of Performance",
+        "section": "Powerlifting and Rules of Performance",
         "subsection": "Squat",
         "ruleNumber": "4.1 (1)",
         "pageNumber": 20

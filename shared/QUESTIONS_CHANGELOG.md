@@ -15,6 +15,15 @@ the page it cites (`scripts/verify-questions.py`), and on `main` tags the
 commit `questions-<version>`, so any version can be found with
 `git show questions-2026-v2:shared/questions.json`.
 
+## 2026-v3 (2026-12-29)
+
+Full check of all 50 questions against the rulebook: every page number, rule
+number and answer is correct. One fix:
+
+- Q3, 4, 8, 15, 16, 19, 23, 24, 31, 34, 37, 42, 46, 47, 48, 50: section
+  renamed "Powerlifts and Rules of Performance" to "Powerlifting and Rules of
+  Performance", the rulebook's name for section 4.
+
 ## 2026-v2 (2026-09-09)
 
 Rebuilt from scratch against the 2026 IPF Technical Rulebook (effective

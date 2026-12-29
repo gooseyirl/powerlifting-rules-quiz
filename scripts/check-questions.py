@@ -10,6 +10,14 @@ SRC = "shared/questions.json"
 LOG = "shared/QUESTIONS_CHANGELOG.md"
 errors = []
 
+# The rulebook's own names for its numbered sections (see its table of contents).
+SECTIONS = {
+    "General Rules of Powerlifting", "Equipment and Specifications",
+    "Personal Equipment", "Powerlifting and Rules of Performance", "Weighing In",
+    "Order of Competition", "Referees", "Jury and Technical Committee",
+    "World and International Records", "Coach Responsibilities",
+}
+
 data = json.load(open(SRC, encoding="utf-8"))
 version = data.get("version", "")
 if not re.fullmatch(r"\d{4}-v\d+", version):
@@ -29,6 +37,8 @@ for q in data["questions"]:
         errors.append(f"Q{q['id']}: correctAnswerIndex out of range")
     if q.get("difficulty") not in ("easy", "medium", "hard"):
         errors.append(f"Q{q['id']}: difficulty '{q.get('difficulty')}'")
+    if q.get("ruleReference", {}).get("section") not in SECTIONS:
+        errors.append(f"Q{q['id']}: section '{q.get('ruleReference', {}).get('section')}' is not a rulebook section")
     if not q.get("ruleQuote") or not q.get("ruleReference", {}).get("pageNumber"):
         errors.append(f"Q{q['id']}: no ruleQuote or pageNumber")
 
