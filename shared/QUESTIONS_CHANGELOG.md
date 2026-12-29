@@ -15,6 +15,16 @@ the page it cites (`scripts/verify-questions.py`), and on `main` tags the
 commit `questions-<version>`, so any version can be found with
 `git show questions-2026-v2:shared/questions.json`.
 
+## 2026-v4 (2026-12-29)
+
+Five new athlete-focused questions, each reviewed and approved by Paul:
+
+- Q51: the bench press "Press" command (4.2 (8), p22)
+- Q52: widest bench press grip, 81 cm (4.2 (5), p22)
+- Q53: one minute to start an attempt once called (6.2 (d), p31)
+- Q54: rocking the feet is allowed in the squat (4.1.1 (4), p21)
+- Q55: the weigh-in lasts one and a half hours (5 (3), p26)
+
 ## 2026-v3 (2026-12-29)
 
 Full check of all 50 questions against the rulebook: every page number, rule
