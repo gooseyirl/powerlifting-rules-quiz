@@ -13,10 +13,10 @@
         <action
             android:id="@+id/action_home_to_quiz_setup"
             app:destination="@id/quizSetupFragment"
-            app:enterAnim="@android:anim/slide_in_left"
-            app:exitAnim="@android:anim/slide_out_right"
-            app:popEnterAnim="@android:anim/slide_in_left"
-            app:popExitAnim="@android:anim/slide_out_right" />
+            app:enterAnim="@anim/nav_forward_enter"
+            app:exitAnim="@anim/nav_forward_exit"
+            app:popEnterAnim="@anim/nav_back_enter"
+            app:popExitAnim="@anim/nav_back_exit" />
     </fragment>
 
     <fragment
@@ -27,10 +27,10 @@
         <action
             android:id="@+id/action_quiz_setup_to_quiz"
             app:destination="@id/quizFragment"
-            app:enterAnim="@android:anim/slide_in_left"
-            app:exitAnim="@android:anim/slide_out_right"
-            app:popEnterAnim="@android:anim/slide_in_left"
-            app:popExitAnim="@android:anim/slide_out_right" />
+            app:enterAnim="@anim/nav_forward_enter"
+            app:exitAnim="@anim/nav_forward_exit"
+            app:popEnterAnim="@anim/nav_back_enter"
+            app:popExitAnim="@anim/nav_back_exit" />
     </fragment>
 
     <fragment
@@ -58,10 +58,10 @@
         <action
             android:id="@+id/action_result_to_review"
             app:destination="@id/reviewFragment"
-            app:enterAnim="@android:anim/slide_in_left"
-            app:exitAnim="@android:anim/slide_out_right"
-            app:popEnterAnim="@android:anim/slide_in_left"
-            app:popExitAnim="@android:anim/slide_out_right" />
+            app:enterAnim="@anim/nav_forward_enter"
+            app:exitAnim="@anim/nav_forward_exit"
+            app:popEnterAnim="@anim/nav_back_enter"
+            app:popExitAnim="@anim/nav_back_exit" />
         <action
             android:id="@+id/action_result_to_quiz"
             app:destination="@id/quizFragment"
@@ -82,10 +82,10 @@
         <action
             android:id="@+id/action_review_to_pdf"
             app:destination="@id/pdfViewerFragment"
-            app:enterAnim="@android:anim/slide_in_left"
-            app:exitAnim="@android:anim/slide_out_right"
-            app:popEnterAnim="@android:anim/slide_in_left"
-            app:popExitAnim="@android:anim/slide_out_right" />
+            app:enterAnim="@anim/nav_forward_enter"
+            app:exitAnim="@anim/nav_forward_exit"
+            app:popEnterAnim="@anim/nav_back_enter"
+            app:popExitAnim="@anim/nav_back_exit" />
     </fragment>
 
     <fragment
