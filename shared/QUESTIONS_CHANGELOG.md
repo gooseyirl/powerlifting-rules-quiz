@@ -15,6 +15,16 @@ the page it cites (`scripts/verify-questions.py`), and on `main` tags the
 commit `questions-<version>`, so any version can be found with
 `git show questions-2026-v2:shared/questions.json`.
 
+## 2026-v6 (2026-12-29)
+
+Five more athlete-focused questions, each reviewed and approved by Paul:
+
+- Q56: the bench press "Start" command (4.2 (7), p22)
+- Q57: the bar touching the belt in the bench press is a no lift (4.2.1 (6), p24)
+- Q58: slight elbow or arm contact with the legs in the squat (4.1.1 (7), p21)
+- Q59: the deadlift grip is the lifter's choice (4.3 (1), p25)
+- Q60: wrist wraps are at most 1 m long (3.9, p18)
+
 ## 2026-v5 (2026-12-29)
 
 Adds four categories (Paul's choice) for the quiz's topic filter, each a group

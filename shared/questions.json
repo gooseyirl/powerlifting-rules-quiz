@@ -1,5 +1,5 @@
 {
-  "version": "2026-v5",
+  "version": "2026-v6",
   "lastUpdated": "2026-12-29",
   "source": "IPF Technical Rulebook, effective 01.03.2026 (v3)",
   "categories": [
@@ -1206,6 +1206,111 @@
         "pageNumber": 26
       },
       "ruleQuote": "The weigh in period will last one and a half hours.",
+      "status": "validated"
+    },
+    {
+      "id": 56,
+      "question": "What is the Chief Referee's command to begin the bench press?",
+      "options": [
+        "“Start”",
+        "“Press”",
+        "“Bench”",
+        "“Down”"
+      ],
+      "correctAnswerIndex": 0,
+      "difficulty": "easy",
+      "category": "lifting-rules",
+      "ruleReference": {
+        "section": "Powerlifting and Rules of Performance",
+        "subsection": "Bench Press",
+        "ruleNumber": "4.2 (7)",
+        "pageNumber": 22
+      },
+      "ruleQuote": "The signal to begin the attempt shall consist of a downward movement of the arm together with the audible command “Start”.",
+      "status": "validated"
+    },
+    {
+      "id": 57,
+      "question": "In the bench press, the bar touches the lifter's belt on the way down. What is the result?",
+      "options": [
+        "No lift",
+        "Good lift, if the bar is then pressed out",
+        "Good lift, as long as the elbows went low enough",
+        "The lifter is given another attempt"
+      ],
+      "correctAnswerIndex": 0,
+      "difficulty": "medium",
+      "category": "lifting-rules",
+      "ruleReference": {
+        "section": "Powerlifting and Rules of Performance",
+        "subsection": "Causes for Disqualification of a Bench Press",
+        "ruleNumber": "4.2.1 (6)",
+        "pageNumber": 24
+      },
+      "ruleQuote": "Bar is not lowered to chest or abdominal area i.e. not reaching the chest or abdominal area, or the bar is touching the belt.",
+      "status": "validated"
+    },
+    {
+      "id": 58,
+      "question": "In the squat, may the lifter's elbows or upper arms touch their legs?",
+      "options": [
+        "Slight contact is allowed, if it doesn't support the lifter",
+        "Yes, any contact is allowed",
+        "No, any contact at all is a no lift",
+        "Only on the way back up"
+      ],
+      "correctAnswerIndex": 0,
+      "difficulty": "medium",
+      "category": "lifting-rules",
+      "ruleReference": {
+        "section": "Powerlifting and Rules of Performance",
+        "subsection": "Causes for Disqualification of a Squat",
+        "ruleNumber": "4.1.1 (7)",
+        "pageNumber": 21
+      },
+      "ruleQuote": "Contact of the elbows or upper arms with the legs. Slight contact is permitted if there is no supporting that might aid the lifter.",
+      "status": "validated"
+    },
+    {
+      "id": 59,
+      "question": "Which grip may a lifter use in the deadlift?",
+      "options": [
+        "The lifter's choice, with both hands",
+        "Overhand grip only",
+        "Mixed grip only",
+        "Hook grip only"
+      ],
+      "correctAnswerIndex": 0,
+      "difficulty": "easy",
+      "category": "lifting-rules",
+      "ruleReference": {
+        "section": "Powerlifting and Rules of Performance",
+        "subsection": "Deadlift",
+        "ruleNumber": "4.3 (1)",
+        "pageNumber": 25
+      },
+      "ruleQuote": "The lifter shall face the front of the platform with the bar laid horizontally in front of the lifter’s feet, gripped with an optional grip in both hands and lifted until the lifter is standing erect.",
+      "status": "validated"
+    },
+    {
+      "id": 60,
+      "question": "What is the maximum length of a wrist wrap?",
+      "options": [
+        "50 cm",
+        "1 m",
+        "1.5 m",
+        "2 m"
+      ],
+      "correctAnswerIndex": 1,
+      "difficulty": "medium",
+      "category": "personal-equipment",
+      "ruleReference": {
+        "section": "Personal Equipment",
+        "subsection": "Wraps — Wrist",
+        "ruleNumber": "3.9",
+        "pageNumber": 18
+      },
+      "ruleQuote": "Wrists wraps shall not exceed 1 m in length and 8 cm in width. Any sleeves and Velcro patches/tabs for securing must be incorporated within the one-meter length.",
       "status": "validated"
     }
   ]
