@@ -42,4 +42,23 @@ class QuizRepositoryTest {
         assertEquals(10, quiz.size)
         assertEquals(10, quiz.map { it.id }.toSet().size)
     }
+
+    @Test
+    fun everyQuestionHasOneOfTheBanksCategories() {
+        val categories = repository.getCategories().map { it.id }.toSet()
+        assertEquals(4, categories.size)
+        for (q in repository.getAllQuestions()) {
+            assertTrue("question ${q.id} category ${q.category}", q.category in categories)
+        }
+    }
+
+    @Test
+    fun aQuizOnlyDrawsFromTheChosenCategories() {
+        val chosen = setOf("lifting-rules", "personal-equipment")
+        val pool = repository.getQuestionsInCategories(chosen)
+        assertTrue(pool.isNotEmpty())
+        val quiz = repository.getRandomQuestions(50, chosen)
+        assertEquals(pool.size.coerceAtMost(50), quiz.size)
+        assertTrue(quiz.all { it.category in chosen })
+    }
 }

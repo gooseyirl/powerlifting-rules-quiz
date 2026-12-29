@@ -34,11 +34,11 @@ class QuizViewModel(application: Application) : AndroidViewModel(application) {
     private val answeredQuestions = mutableListOf<AnsweredQuestion>()
     private var questionStartTime = 0L
 
-    fun startQuiz(numberOfQuestions: Int = 10) {
+    fun startQuiz(numberOfQuestions: Int = 10, categoryIds: Set<String>? = null) {
         questions = if (Demo.scene != null) {
             Demo.questions(repository.getAllQuestions())
         } else {
-            repository.getRandomQuestions(numberOfQuestions)
+            repository.getRandomQuestions(numberOfQuestions, categoryIds)
         }
         currentIndex = 0
         answeredQuestions.clear()

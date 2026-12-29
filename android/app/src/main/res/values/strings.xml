@@ -15,6 +15,12 @@
     <string name="quiz_50_description">Full challenge</string>
     <string name="choose_quiz_length">Choose Quiz Length</string>
     <string name="quiz_setup_subtitle">How many questions would you like?</string>
+    <string name="quiz_topics_title">Topics</string>
+    <string name="quiz_category_chip">%1$s (%2$d)</string>
+    <plurals name="quiz_available_count">
+        <item quantity="one">%d question in these topics</item>
+        <item quantity="other">%d questions in these topics</item>
+    </plurals>
     <string name="rules_version">Based on IPF Technical Rules (March 2026)</string>
     <string name="rules_book_url">https://www.powerlifting.sport/fileadmin/ipf/data/rules/technical-rules/english/2026_IPF_Technical_Rulebook__effective_01_March_2026__v3.pdf</string>
 

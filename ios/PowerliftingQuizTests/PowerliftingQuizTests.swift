@@ -87,6 +87,30 @@ final class QuizQuestionTests: XCTestCase {
 
     // MARK: - Helpers
 
+    func testBundledQuestionsAllHaveACategory() {
+        let repository = QuizRepository()
+        repository.loadIfNeeded()
+        XCTAssertEqual(repository.categories.count, 4)
+        let ids = Set(repository.categories.map(\.id))
+        for q in repository.allValidatedQuestions {
+            XCTAssertTrue(q.category.map(ids.contains) ?? false, "question \(q.id) has category \(q.category ?? "none")")
+        }
+    }
+
+    func testQuizOnlyDrawsFromTicked() {
+        let repository = QuizRepository()
+        repository.loadIfNeeded()
+        let all = repository.selectedCategoryIDs
+        defer { repository.selectedCategoryIDs = all }
+        repository.selectedCategoryIDs = ["lifting-rules"]
+        let quiz = repository.randomQuestions(count: 50)
+        XCTAssertFalse(quiz.isEmpty)
+        XCTAssertTrue(quiz.allSatisfy { $0.category == "lifting-rules" })
+        // the last ticked category can't be unticked
+        repository.toggle(repository.categories.first { $0.id == "lifting-rules" }!)
+        XCTAssertEqual(repository.selectedCategoryIDs, ["lifting-rules"])
+    }
+
     private func makeResult(total: Int, correct: Int) -> QuizResult {
         QuizResult(
             totalQuestions: total,

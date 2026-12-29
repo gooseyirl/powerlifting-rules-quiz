@@ -6,6 +6,8 @@ struct QuizQuestion: Codable, Identifiable {
     let options: [String]
     let correctAnswerIndex: Int
     let ruleReference: RuleReference
+    /// The id of the `QuizCategory` (group of rulebook sections) it belongs to.
+    let category: String?
     let explanation: String?
     let ruleQuote: String?
     let status: String
@@ -17,10 +19,18 @@ struct QuizQuestion: Codable, Identifiable {
         options = try container.decode([String].self, forKey: .options)
         correctAnswerIndex = try container.decode(Int.self, forKey: .correctAnswerIndex)
         ruleReference = try container.decode(RuleReference.self, forKey: .ruleReference)
+        category = try container.decodeIfPresent(String.self, forKey: .category)
         explanation = try container.decodeIfPresent(String.self, forKey: .explanation)
         ruleQuote = try container.decodeIfPresent(String.self, forKey: .ruleQuote)
         status = (try container.decodeIfPresent(String.self, forKey: .status)) ?? "pending"
     }
+}
+
+/// A topic the player can include or leave out: a group of rulebook sections.
+struct QuizCategory: Codable, Identifiable, Hashable {
+    let id: String
+    let name: String
+    let sections: [String]?
 }
 
 struct RuleReference: Codable {

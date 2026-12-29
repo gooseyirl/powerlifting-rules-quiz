@@ -15,6 +15,17 @@ the page it cites (`scripts/verify-questions.py`), and on `main` tags the
 commit `questions-<version>`, so any version can be found with
 `git show questions-2026-v2:shared/questions.json`.
 
+## 2026-v5 (2026-12-29)
+
+Adds four categories (Paul's choice) for the quiz's topic filter, each a group
+of rulebook sections, listed in the top-level `categories`. Every question gets
+a `category` from its section; no question text, answer or citation changed.
+
+- Lifting Rules: section 4 (19 questions)
+- Personal Equipment: section 3 (13)
+- Competition Procedure: sections 1, 5, 6, 9, 10 (13)
+- Officials and Meet Equipment: sections 2, 7, 8 (10)
+
 ## 2026-v4 (2026-12-29)
 
 Five new athlete-focused questions, each reviewed and approved by Paul:

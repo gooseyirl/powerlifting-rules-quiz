@@ -1,7 +1,43 @@
 {
-  "version": "2026-v4",
+  "version": "2026-v5",
   "lastUpdated": "2026-12-29",
   "source": "IPF Technical Rulebook, effective 01.03.2026 (v3)",
+  "categories": [
+    {
+      "id": "lifting-rules",
+      "name": "Lifting Rules",
+      "sections": [
+        "Powerlifting and Rules of Performance"
+      ]
+    },
+    {
+      "id": "personal-equipment",
+      "name": "Personal Equipment",
+      "sections": [
+        "Personal Equipment"
+      ]
+    },
+    {
+      "id": "competition-procedure",
+      "name": "Competition Procedure",
+      "sections": [
+        "General Rules of Powerlifting",
+        "Weighing In",
+        "Order of Competition",
+        "World and International Records",
+        "Coach Responsibilities"
+      ]
+    },
+    {
+      "id": "officials-and-meet-equipment",
+      "name": "Officials and Meet Equipment",
+      "sections": [
+        "Equipment and Specifications",
+        "Referees",
+        "Jury and Technical Committee"
+      ]
+    }
+  ],
   "questions": [
     {
       "id": 1,
@@ -14,6 +50,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "easy",
+      "category": "competition-procedure",
       "ruleReference": {
         "section": "General Rules of Powerlifting",
         "subsection": "",
@@ -34,6 +71,7 @@
       ],
       "correctAnswerIndex": 1,
       "difficulty": "easy",
+      "category": "officials-and-meet-equipment",
       "ruleReference": {
         "section": "Equipment and Specifications",
         "subsection": "Lights",
@@ -54,6 +92,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "medium",
+      "category": "lifting-rules",
       "ruleReference": {
         "section": "Powerlifting and Rules of Performance",
         "subsection": "Squat",
@@ -74,6 +113,7 @@
       ],
       "correctAnswerIndex": 2,
       "difficulty": "medium",
+      "category": "lifting-rules",
       "ruleReference": {
         "section": "Powerlifting and Rules of Performance",
         "subsection": "Squat",
@@ -94,6 +134,7 @@
       ],
       "correctAnswerIndex": 2,
       "difficulty": "hard",
+      "category": "competition-procedure",
       "ruleReference": {
         "section": "Order of Competition",
         "subsection": "The Round System",
@@ -114,6 +155,7 @@
       ],
       "correctAnswerIndex": 1,
       "difficulty": "easy",
+      "category": "competition-procedure",
       "ruleReference": {
         "section": "General Rules of Powerlifting",
         "subsection": "",
@@ -134,6 +176,7 @@
       ],
       "correctAnswerIndex": 1,
       "difficulty": "medium",
+      "category": "personal-equipment",
       "ruleReference": {
         "section": "Personal Equipment",
         "subsection": "Belt — Dimensions",
@@ -154,6 +197,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "medium",
+      "category": "lifting-rules",
       "ruleReference": {
         "section": "Powerlifting and Rules of Performance",
         "subsection": "Bench Press",
@@ -174,6 +218,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "medium",
+      "category": "officials-and-meet-equipment",
       "ruleReference": {
         "section": "Referees",
         "subsection": "Signals required for the three lifts",
@@ -194,6 +239,7 @@
       ],
       "correctAnswerIndex": 1,
       "difficulty": "hard",
+      "category": "personal-equipment",
       "ruleReference": {
         "section": "Personal Equipment",
         "subsection": "Knee Sleeves",
@@ -214,6 +260,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "easy",
+      "category": "officials-and-meet-equipment",
       "ruleReference": {
         "section": "Equipment and Specifications",
         "subsection": "Bars and Discs",
@@ -234,6 +281,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "hard",
+      "category": "officials-and-meet-equipment",
       "ruleReference": {
         "section": "Equipment and Specifications",
         "subsection": "Bars and Discs",
@@ -254,6 +302,7 @@
       ],
       "correctAnswerIndex": 1,
       "difficulty": "medium",
+      "category": "competition-procedure",
       "ruleReference": {
         "section": "Order of Competition",
         "subsection": "Miscellaneous Rules",
@@ -274,6 +323,7 @@
       ],
       "correctAnswerIndex": 1,
       "difficulty": "medium",
+      "category": "competition-procedure",
       "ruleReference": {
         "section": "Order of Competition",
         "subsection": "Miscellaneous Rules",
@@ -294,6 +344,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "hard",
+      "category": "lifting-rules",
       "ruleReference": {
         "section": "Powerlifting and Rules of Performance",
         "subsection": "Squat",
@@ -314,6 +365,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "easy",
+      "category": "lifting-rules",
       "ruleReference": {
         "section": "Powerlifting and Rules of Performance",
         "subsection": "Squat",
@@ -334,6 +386,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "easy",
+      "category": "personal-equipment",
       "ruleReference": {
         "section": "Personal Equipment",
         "subsection": "Belt",
@@ -354,6 +407,7 @@
       ],
       "correctAnswerIndex": 1,
       "difficulty": "medium",
+      "category": "competition-procedure",
       "ruleReference": {
         "section": "Weighing In",
         "subsection": "",
@@ -374,6 +428,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "hard",
+      "category": "lifting-rules",
       "ruleReference": {
         "section": "Powerlifting and Rules of Performance",
         "subsection": "Causes for Disqualification of a Deadlift",
@@ -394,6 +449,7 @@
       ],
       "correctAnswerIndex": 2,
       "difficulty": "hard",
+      "category": "officials-and-meet-equipment",
       "ruleReference": {
         "section": "Jury and Technical Committee",
         "subsection": "Jury",
@@ -414,6 +470,7 @@
       ],
       "correctAnswerIndex": 1,
       "difficulty": "easy",
+      "category": "officials-and-meet-equipment",
       "ruleReference": {
         "section": "Equipment and Specifications",
         "subsection": "Bars and Discs",
@@ -434,6 +491,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "easy",
+      "category": "personal-equipment",
       "ruleReference": {
         "section": "Personal Equipment",
         "subsection": "General",
@@ -454,6 +512,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "medium",
+      "category": "lifting-rules",
       "ruleReference": {
         "section": "Powerlifting and Rules of Performance",
         "subsection": "Bench Press",
@@ -474,6 +533,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "medium",
+      "category": "lifting-rules",
       "ruleReference": {
         "section": "Powerlifting and Rules of Performance",
         "subsection": "Bench Press",
@@ -494,6 +554,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "hard",
+      "category": "competition-procedure",
       "ruleReference": {
         "section": "Order of Competition",
         "subsection": "Miscellaneous Rules",
@@ -515,6 +576,7 @@
       "correctAnswerIndex": 0,
       "pinLast": true,
       "difficulty": "easy",
+      "category": "personal-equipment",
       "ruleReference": {
         "section": "Personal Equipment",
         "subsection": "Shoes or Boots",
@@ -535,6 +597,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "easy",
+      "category": "officials-and-meet-equipment",
       "ruleReference": {
         "section": "Referees",
         "subsection": "",
@@ -555,6 +618,7 @@
       ],
       "correctAnswerIndex": 1,
       "difficulty": "hard",
+      "category": "personal-equipment",
       "ruleReference": {
         "section": "Personal Equipment",
         "subsection": "Medical Tape",
@@ -575,6 +639,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "hard",
+      "category": "personal-equipment",
       "ruleReference": {
         "section": "Personal Equipment",
         "subsection": "Wraps — Knee",
@@ -595,6 +660,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "medium",
+      "category": "officials-and-meet-equipment",
       "ruleReference": {
         "section": "Equipment and Specifications",
         "subsection": "Bars and Discs",
@@ -615,6 +681,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "medium",
+      "category": "lifting-rules",
       "ruleReference": {
         "section": "Powerlifting and Rules of Performance",
         "subsection": "Squat",
@@ -635,6 +702,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "medium",
+      "category": "competition-procedure",
       "ruleReference": {
         "section": "Order of Competition",
         "subsection": "The Round System",
@@ -655,6 +723,7 @@
       ],
       "correctAnswerIndex": 1,
       "difficulty": "medium",
+      "category": "competition-procedure",
       "ruleReference": {
         "section": "Order of Competition",
         "subsection": "The Round System",
@@ -675,6 +744,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "hard",
+      "category": "lifting-rules",
       "ruleReference": {
         "section": "Powerlifting and Rules of Performance",
         "subsection": "Causes for Disqualification of a Deadlift",
@@ -708,6 +778,7 @@
       ],
       "correctAnswerIndex": 1,
       "difficulty": "hard",
+      "category": "competition-procedure",
       "ruleReference": {
         "section": "Order of Competition",
         "subsection": "Miscellaneous Rules",
@@ -728,6 +799,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "easy",
+      "category": "personal-equipment",
       "ruleReference": {
         "section": "Personal Equipment",
         "subsection": "Socks",
@@ -748,6 +820,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "easy",
+      "category": "lifting-rules",
       "ruleReference": {
         "section": "Powerlifting and Rules of Performance",
         "subsection": "Bench Press",
@@ -768,6 +841,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "easy",
+      "category": "personal-equipment",
       "ruleReference": {
         "section": "Personal Equipment",
         "subsection": "Head Wear",
@@ -788,6 +862,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "hard",
+      "category": "personal-equipment",
       "ruleReference": {
         "section": "Personal Equipment",
         "subsection": "T-Shirt",
@@ -808,6 +883,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "hard",
+      "category": "officials-and-meet-equipment",
       "ruleReference": {
         "section": "Jury and Technical Committee",
         "subsection": "Jury",
@@ -828,6 +904,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "hard",
+      "category": "officials-and-meet-equipment",
       "ruleReference": {
         "section": "Jury and Technical Committee",
         "subsection": "Jury",
@@ -848,6 +925,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "easy",
+      "category": "lifting-rules",
       "ruleReference": {
         "section": "Powerlifting and Rules of Performance",
         "subsection": "Bench Press",
@@ -868,6 +946,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "easy",
+      "category": "personal-equipment",
       "ruleReference": {
         "section": "Personal Equipment",
         "subsection": "General",
@@ -888,6 +967,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "medium",
+      "category": "personal-equipment",
       "ruleReference": {
         "section": "Personal Equipment",
         "subsection": "General",
@@ -908,6 +988,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "hard",
+      "category": "personal-equipment",
       "ruleReference": {
         "section": "Personal Equipment",
         "subsection": "Knee Sleeves",
@@ -928,6 +1009,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "easy",
+      "category": "lifting-rules",
       "ruleReference": {
         "section": "Powerlifting and Rules of Performance",
         "subsection": "Squat",
@@ -948,6 +1030,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "medium",
+      "category": "lifting-rules",
       "ruleReference": {
         "section": "Powerlifting and Rules of Performance",
         "subsection": "Squat",
@@ -968,6 +1051,7 @@
       ],
       "correctAnswerIndex": 1,
       "difficulty": "hard",
+      "category": "lifting-rules",
       "ruleReference": {
         "section": "Powerlifting and Rules of Performance",
         "subsection": "Bench Press",
@@ -988,6 +1072,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "hard",
+      "category": "competition-procedure",
       "ruleReference": {
         "section": "Order of Competition",
         "subsection": "Miscellaneous Rules",
@@ -1008,6 +1093,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "hard",
+      "category": "lifting-rules",
       "ruleReference": {
         "section": "Powerlifting and Rules of Performance",
         "subsection": "Squat",
@@ -1028,6 +1114,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "easy",
+      "category": "lifting-rules",
       "ruleReference": {
         "section": "Powerlifting and Rules of Performance",
         "subsection": "Bench Press",
@@ -1048,6 +1135,7 @@
       ],
       "correctAnswerIndex": 2,
       "difficulty": "medium",
+      "category": "lifting-rules",
       "ruleReference": {
         "section": "Powerlifting and Rules of Performance",
         "subsection": "Bench Press",
@@ -1068,6 +1156,7 @@
       ],
       "correctAnswerIndex": 1,
       "difficulty": "easy",
+      "category": "competition-procedure",
       "ruleReference": {
         "section": "Order of Competition",
         "subsection": "Responsibilities of the Officials",
@@ -1088,6 +1177,7 @@
       ],
       "correctAnswerIndex": 0,
       "difficulty": "hard",
+      "category": "lifting-rules",
       "ruleReference": {
         "section": "Powerlifting and Rules of Performance",
         "subsection": "Causes for Disqualification of a Squat",
@@ -1108,6 +1198,7 @@
       ],
       "correctAnswerIndex": 2,
       "difficulty": "medium",
+      "category": "competition-procedure",
       "ruleReference": {
         "section": "Weighing In",
         "subsection": "",

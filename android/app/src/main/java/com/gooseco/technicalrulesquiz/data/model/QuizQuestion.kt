@@ -18,6 +18,10 @@ data class QuizQuestion(
     @SerializedName("ruleReference")
     val ruleReference: RuleReference,
 
+    /** The id of the [QuizCategory] (group of rulebook sections) it belongs to. */
+    @SerializedName("category")
+    val category: String? = null,
+
     @SerializedName("explanation")
     val explanation: String? = null,
 
