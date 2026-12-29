@@ -414,7 +414,7 @@ footer a{color:var(--mute)}
     </div>
     <footer>
       Unofficial and independent. Not affiliated with, endorsed by, or associated with the International Powerlifting Federation.
-      <br><a href="privacy-policy/">Privacy policy</a>
+      <br><a href="privacy-policy/">Privacy policy</a><span id="qver"></span>
     </footer>
   </section>
 
@@ -465,6 +465,8 @@ footer a{color:var(--mute)}
 </div>
 
 <script>
+// The one question bank, shared with the Android and iOS apps.
+const QUESTIONS = 'https://raw.githubusercontent.com/gooseyirl/powerlifting-rules-quiz/main/shared/questions.json';
 const RULEBOOK = 'https://www.powerlifting.sport/fileadmin/ipf/data/rules/technical-rules/english/2026_IPF_Technical_Rulebook__effective_01_March_2026__v3.pdf';
 
 let bank = [], quiz = [], i = 0, results = [], locked = false;
@@ -485,8 +487,10 @@ const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).
 /* ── Boot ─────────────────────────────────────── */
 (async () => {
   try {
-    const r = await fetch('questions.json');
-    bank = (await r.json()).questions.filter(q => q.status === 'validated');
+    const r = await fetch(QUESTIONS, { cache: 'no-cache' });
+    const data = await r.json();
+    bank = data.questions.filter(q => q.status === 'validated');
+    if (data.version) $('qver').textContent = ' \u00B7 Questions ' + data.version;
   } catch (e) {
     console.error('Could not load questions:', e);
   }

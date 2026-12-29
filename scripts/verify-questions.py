@@ -12,7 +12,7 @@ never eyeball page numbers from a multi-page dump.
 import json, re, subprocess, sys, unicodedata
 
 PDF = "rulesbooks/2026_IPF_Technical_Rulebook__effective_01_March_2026__v3.pdf"
-SRC = sys.argv[1] if len(sys.argv) > 1 else "docs/questions.json"
+SRC = sys.argv[1] if len(sys.argv) > 1 else "shared/questions.json"
 
 def norm(s):
     s = unicodedata.normalize("NFKD", s)

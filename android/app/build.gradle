@@ -61,10 +61,10 @@ android {
 
     androidResources {
         // ../../shared also holds App Store screenshots and the iOS icon. Leave
-        // them out of the app (only questions.json is needed), along with the old
+        // them out of the app (only questions.json is needed; *.md drops QUESTIONS_CHANGELOG.md), along with the old
         // questions_old.json and questions_updated.json drafts in src/main/assets. The first part of
         // the pattern is AAPT's default list.
-        ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~:!app-store:!app_icon_no_transparency_1024.png:!questions_old.json:!questions_updated.json'
+        ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~:!app-store:!app_icon_no_transparency_1024.png:!questions_old.json:!questions_updated.json:!*.md'
     }
 }
 
