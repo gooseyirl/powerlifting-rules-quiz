@@ -1,0 +1,47 @@
+# Rules Quiz only (not part of the shared pipeline set). shared/questions.json
+# is the one question bank for the Android app, the iPhone app and the website.
+# Checks every change is versioned and still quotes the rulebook correctly, and
+# tags each new version on main as questions-<version>.
+
+name: Questions check
+
+on:
+  push:
+    branches: ['main', 'claude/**']
+    paths: ['shared/questions.json', 'shared/QUESTIONS_CHANGELOG.md', 'scripts/*questions*.py', 'rulesbooks/**', '.github/workflows/questions.yml']
+  pull_request:
+    paths: ['shared/questions.json', 'shared/QUESTIONS_CHANGELOG.md', 'scripts/*questions*.py', 'rulesbooks/**', '.github/workflows/questions.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write   # the version tag on main
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Install pdftotext
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+
+      - name: Version and format
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: python3 scripts/check-questions.py "$BASE"
+
+      - name: Quotes are on the cited pages
+        run: python3 scripts/verify-questions.py shared/questions.json
+
+      - name: Tag the version
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          tag="questions-$(python3 -c 'import json; print(json.load(open("shared/questions.json"))["version"])')"
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            echo "$tag already exists"
+          else
+            git tag "$tag" && git push origin "$tag" && echo "Tagged $tag"
+          fi
