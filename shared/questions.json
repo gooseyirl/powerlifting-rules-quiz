@@ -1,5 +1,5 @@
 {
-  "version": "2026-v3",
+  "version": "2026-v4",
   "lastUpdated": "2026-12-29",
   "source": "IPF Technical Rulebook, effective 01.03.2026 (v3)",
   "questions": [
@@ -1015,6 +1015,106 @@
         "pageNumber": 20
       },
       "ruleQuote": "The lifter shall face the front of the platform, with the barbell placed horizontally across the shoulders, at a height no lower than the posterior deltoid level.",
+      "status": "validated"
+    },
+    {
+      "id": 51,
+      "question": "In the bench press, what command tells the lifter to press the bar up from the chest?",
+      "options": [
+        "“Press”",
+        "“Up”",
+        "“Push”",
+        "“Lift”"
+      ],
+      "correctAnswerIndex": 0,
+      "difficulty": "easy",
+      "ruleReference": {
+        "section": "Powerlifting and Rules of Performance",
+        "subsection": "Bench Press",
+        "ruleNumber": "4.2 (8)",
+        "pageNumber": 22
+      },
+      "ruleQuote": "After receiving the signal, the lifter must lower the bar to the chest or abdominal area … hold it motionless, after which the Chief Referee will signal the audible command “Press”.",
+      "status": "validated"
+    },
+    {
+      "id": 52,
+      "question": "In the bench press, what is the widest grip allowed?",
+      "options": [
+        "71 cm between the forefingers",
+        "76 cm between the forefingers",
+        "81 cm between the forefingers",
+        "86 cm between the forefingers"
+      ],
+      "correctAnswerIndex": 2,
+      "difficulty": "medium",
+      "ruleReference": {
+        "section": "Powerlifting and Rules of Performance",
+        "subsection": "Bench Press",
+        "ruleNumber": "4.2 (5)",
+        "pageNumber": 22
+      },
+      "ruleQuote": "The spacing of the hands shall not exceed 81 cm measured between the forefingers (both forefingers must be within the 81 cm marks and the whole of the forefingers must be in contact with the 81 cm marks if maximum grip is used).",
+      "status": "validated"
+    },
+    {
+      "id": 53,
+      "question": "Once the bar is called as ready, how long does the lifter have to start their attempt?",
+      "options": [
+        "30 seconds",
+        "One minute",
+        "Two minutes",
+        "Three minutes"
+      ],
+      "correctAnswerIndex": 1,
+      "difficulty": "easy",
+      "ruleReference": {
+        "section": "Order of Competition",
+        "subsection": "Responsibilities of the Officials",
+        "ruleNumber": "6.2 (d)",
+        "pageNumber": 31
+      },
+      "ruleQuote": "The lifter is allowed one minute in which to start his attempt after the Speaker calls the lifter to the bar.",
+      "status": "validated"
+    },
+    {
+      "id": 54,
+      "question": "In the squat, which foot movement is allowed during the lift?",
+      "options": [
+        "Rocking the feet between the ball and the heel",
+        "One small step backward",
+        "Sliding one foot sideways to rebalance",
+        "None at all, the feet must stay completely still"
+      ],
+      "correctAnswerIndex": 0,
+      "difficulty": "hard",
+      "ruleReference": {
+        "section": "Powerlifting and Rules of Performance",
+        "subsection": "Causes for Disqualification of a Squat",
+        "ruleNumber": "4.1.1 (4)",
+        "pageNumber": 21
+      },
+      "ruleQuote": "Stepping backward or forward or moving the feet laterally. Rocking the feet between the ball and heel is permitted.",
+      "status": "validated"
+    },
+    {
+      "id": 55,
+      "question": "How long does the weigh-in period last?",
+      "options": [
+        "30 minutes",
+        "One hour",
+        "One and a half hours",
+        "Two hours"
+      ],
+      "correctAnswerIndex": 2,
+      "difficulty": "medium",
+      "ruleReference": {
+        "section": "Weighing In",
+        "subsection": "",
+        "ruleNumber": "5 (3)",
+        "pageNumber": 26
+      },
+      "ruleQuote": "The weigh in period will last one and a half hours.",
       "status": "validated"
     }
   ]
